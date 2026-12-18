@@ -1,0 +1,15 @@
+{
+  "name": "ganduri-automate-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplicație mobilă (9:16, TypeScript + PWA) pentru conștientizarea, înregistrarea și urmărirea grafică a gândurilor automate și emoțiilor.",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    name="description"
+    content="Aplicație mobilă gratuită de conștientizare, identificare și urmărire grafică a gândurilor automate și emoțiilor (Psihoterapie Cognitiv-Comportamentală — Adrian-Francois Roșu)."
+  />
+  <meta name="theme-color" content="#082f3c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Gânduri Automate" />
+
+  <title>Gânduri Automate — Conștientizare, Jurnal &amp; Grafice</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="phone-shell">
+    <!-- ===================================== -->
+    <!-- ECRAN 1: ACASĂ (2 BUTOANE PRINCIPALE) -->
+    <!-- ===================================== -->
+    <section class="app-view active" id="view-home" aria-labelledby="home-title">
+      <header class="app-topbar">
+        <a href="../../#aplicatii" class="top-back-link">← psihoterapie-nutritie.ro</a>
+        <button id="pwa-install-btn" class="install-chip" type="button" hidden>Instalează</button>
+      </header>
+
+      <div class="view-body home-body">
+        <span class="eyebrow">Psihoterapie Cognitiv-Comportamentală</span>
+        <h1 id="home-title">De unde vin emoțiile tale?</h1>
+        <p class="home-lead">
+          Între o situație și felul în care te simți apare un <strong>gând automat</strong> — adesea
+          atât de rapid încât rămâne doar emoția. Învață să îl observi și urmărește evoluția reală pe grafic.
+        </p>
+
+        <!-- 2 opțiuni principale clare (Hick's Law + Fitts's Law) -->
+        <div class="home-primary-actions">
+          <button id="btn-open-examples" class="hero-action-card is-primary" type="button">
+            <span class="action-badge">Începe aici • 2 min</span>
+            <strong>1. Descoperă din Exemple</strong>
+            <span>4 situații ilustrate (Anxietate, Bucurie, Furie, Tristețe) — vezi cum gândurile schimbă emoția.</span>
+          </button>
+
+          <button id="btn-open-record" class="hero-action-card is-secondary" type="button">
+            <span class="action-badge is-soft">Jurnal rapid • 1 min</span>
+            <strong>2. Înregistrează gândul tău</strong>
+            <span>Alege emoția (9 emoții disponibile), primește întrebări specifice și salvează cardul A→B→C.</span>
+          </button>
+        </div>
+
+        <button id="btn-open-journal" class="journal-entry-btn" type="button">
+          <div>
+            <strong>Jurnalul meu &amp; Grafice de evoluție</strong>
+            <span id="home-journal-count">Grafice &amp; Exemplu demo</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+
+        <p class="privacy-note">
+          100% privat · Datele tale rămân salvate exclusiv în telefonul tău.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- ECRAN 2: EXEMPLE & SPECIFICITATE BECK -->
+    <!-- ===================================== -->
+    <section class="app-view" id="view-examples" aria-hidden="true">
+      <header class="app-topbar">
+        <button class="top-back-btn js-go-home" type="button">← Acasă</button>
+        <span id="ex-progress" class="top-progress">Introducere</span>
+      </header>
+
+      <div class="view-body">
+        <!-- Mini-ecran introductiv (Diagrama A -> B -> C) -->
+        <div id="ex-intro-card" class="intro-diagram-card">
+          <span class="eyebrow">Principiul de bază</span>
+          <h2>Aceeași situație. Emoții opuse.</h2>
+          <p>
+            Mintea noastră interpretează automat fiecare situație — prin cuvinte scurte, imagini
+            mentale sau amintiri. Această interpretare decide ce emoție simțim:
+          </p>
+
+          <div class="abc-mini-diagram">
+            <div class="abc-node"><strong>A</strong><span>Situația externă</span></div>
+            <span class="abc-arrow">↓</span>
+            <div class="abc-node is-accent"><strong>B</strong><span>Gândul automat / Imaginea mentală</span></div>
+            <span class="abc-arrow">↓</span>
+            <div class="abc-node"><strong>C</strong><span>Emoția, reacția din corp &amp; comportamentul</span></div>
+          </div>
+
+          <p class="diagram-note">
+            În următoarele 4 exemple ilustrate vei vedea concret <strong>specificitatea cognitivă</strong>
+            (Aaron Beck): ce fel de gânduri declanșează Anxietatea, Bucuria, Furia și Tristețea.
+          </p>
+        </div>
+
+        <!-- Card caz ilustrat + Quiz -->
+        <article id="ex-case-card" class="example-case" hidden>
+          <div class="example-image-wrap">
+            <img id="ex-img" src="./assets/examples/ex-dog-anxiety.jpg" alt="" />
+            <span id="ex-emotion-badge" class="example-emotion-pill">Anxietate</span>
+          </div>
+
+          <h2 id="ex-title" class="example-title"></h2>
+          <p id="ex-situation" class="example-text"></p>
+          <p id="ex-reaction" class="example-reaction"></p>
+
+          <div id="ex-beck-theme" class="beck-theme-pill"></div>
+
+          <h3 id="ex-question" class="example-question"></h3>
+          <div id="ex-options" class="quiz-options"></div>
+
+          <div id="ex-feedback" class="feedback-box" hidden>
+            <p id="ex-feedback-text"></p>
+            <p id="ex-takeaway-text" class="feedback-takeaway"></p>
+          </div>
+        </article>
+
+        <div class="sticky-footer-action">
+          <button id="ex-next-btn" class="btn-primary-full" type="button">
+            Vezi cele 4 exemple ilustrative →
+          </button>
+          <button id="ex-start-record-btn" class="btn-link-subtle" type="button">
+            Sari direct la înregistrarea gândului tău
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- ECRAN 3: WIZARD ÎNREGISTRARE (4 PAȘI) -->
+    <!-- ===================================== -->
+    <section class="app-view" id="view-record" aria-hidden="true">
+      <header class="app-topbar">
+        <button class="top-back-btn js-go-home" type="button">← Acasă</button>
+        <span id="rec-step-label" class="top-progress">Pasul 1 din 4</span>
+      </header>
+      <div class="wizard-track"><div id="rec-progress-fill" class="wizard-fill"></div></div>
+
+      <div class="view-body">
+        <!-- PASUL 1: Emoție + Intensitate + Senzații -->
+        <div id="rec-step-1" class="wizard-step">
+          <h2>Ce emoție simți acum?</h2>
+          <p class="step-sub">Notează atât momentele dificile, cât și momentele de liniște sau bucurie.</p>
+
+          <div class="emotion-group-label">Emoții de bază</div>
+          <div id="emotions-primary" class="emotions-grid"></div>
+
+          <div class="emotion-group-label">Emoții sociale &amp; auto-evaluare</div>
+          <div id="emotions-social" class="emotions-grid"></div>
+
+          <div class="emotion-group-label">Momente de resursă (pentru grafic)</div>
+          <div id="emotions-resource" class="emotions-grid is-two-col"></div>
+
+          <div class="intensity-box">
+            <div class="intensity-head">
+              <label for="rec-intensity">Intensitatea emoției</label>
+              <strong id="rec-intensity-val">6 / 10</strong>
+            </div>
+            <input id="rec-intensity" type="range" min="1" max="10" value="6" />
+            <div class="intensity-scale"><span>1 (ușoară)</span><span>5 (medie)</span><span>10 (maximă)</span></div>
+          </div>
+
+          <div class="optional-block">
+            <span class="optional-label">Ce ai simțit în corp? (opțional, 1 atingere)</span>
+            <div id="rec-sensations" class="mini-chips-wrap"></div>
+          </div>
+        </div>
+
+        <!-- PASUL 2: Situația declanșatoare -->
+        <div id="rec-step-2" class="wizard-step" hidden>
+          <span id="rec-step2-emotion" class="step-context-pill">Anxietate (6/10)</span>
+          <h2>Care a fost situația concretă?</h2>
+          <p class="step-sub">
+            Descrie scurt momentul (câteva secunde – 30 min): <em>Ce s-a întâmplat? Unde erai? Cine era implicat?</em>
+          </p>
+
+          <div class="mini-chips-wrap">
+            <button type="button" class="mini-chip js-situation-hint" data-prefix="La muncă: ">La muncă</button>
+            <button type="button" class="mini-chip js-situation-hint" data-prefix="Acasă: ">Acasă</button>
+            <button type="button" class="mini-chip js-situation-hint" data-prefix="În familie / cuplu: ">În familie</button>
+            <button type="button" class="mini-chip js-situation-hint" data-prefix="Singur(ă): ">Singur(ă)</button>
+          </div>
+
+          <textarea
+            id="rec-situation"
+            class="field-textarea"
+            rows="4"
+            placeholder="Ex: Am primit un mesaj scurt de la șef / Am rămas singur seara / M-am uitat pe rețele sociale..."
+          ></textarea>
+        </div>
+
+        <!-- PASUL 3: Întrebări specifice emoției & Gândul automat -->
+        <div id="rec-step-3" class="wizard-step" hidden>
+          <span id="rec-step3-theme" class="step-context-pill">Tema cognitivă</span>
+          <h2>Ce gând ți-a trecut prin minte?</h2>
+          <p class="step-sub">Atinge întrebarea care te ajută cel mai bine să prinzi gândul automat:</p>
+
+          <div id="rec-guided-questions" class="questions-stack"></div>
+
+          <div class="form-type-row" role="group" aria-label="Forma gândului">
+            <button type="button" class="form-type-btn js-thought-form is-selected" data-form="WORDS">Gând în cuvinte</button>
+            <button type="button" class="form-type-btn js-thought-form" data-form="IMAGE">Imagine mentală</button>
+            <button type="button" class="form-type-btn js-thought-form" data-form="MEMORY">Amintire</button>
+          </div>
+
+          <textarea
+            id="rec-thought"
+            class="field-textarea"
+            rows="4"
+            placeholder="Scrie exact cuvintele, fraza scurtă (telegrafică) sau imaginea care a apărut în minte..."
+          ></textarea>
+        </div>
+
+        <!-- PASUL 4: Comportamentul -->
+        <div id="rec-step-4" class="wizard-step" hidden>
+          <h2>Cum ai reacționat (comportament)?</h2>
+          <p class="step-sub">Alege una sau mai multe variante rapide sau completează liber:</p>
+
+          <div id="rec-behavior-chips" class="mini-chips-wrap"></div>
+
+          <input
+            id="rec-behavior-custom"
+            type="text"
+            class="field-input"
+            placeholder="Alt comportament (opțional)..."
+          />
+        </div>
+
+        <!-- PASUL 5: Card A -> B -> C Salvată -->
+        <div id="rec-step-5" class="wizard-step" hidden>
+          <div class="abc-result-card">
+            <span id="abc-emotion-pill" class="example-emotion-pill">Emoție</span>
+            <span id="abc-theme" class="abc-theme-sub"></span>
+
+            <div class="abc-row">
+              <small>A • Situația</small>
+              <p id="abc-situation"></p>
+            </div>
+            <div class="abc-row is-highlight">
+              <small>B • Gândul automat identificat</small>
+              <p id="abc-thought"></p>
+            </div>
+            <div class="abc-row">
+              <small>C • Reacție / Comportament</small>
+              <p id="abc-behavior"></p>
+            </div>
+          </div>
+
+          <div class="saved-actions">
+            <button id="abc-go-journal" class="btn-primary-full" type="button">
+              Vezi graficele de evoluție &amp; Jurnalul →
+            </button>
+            <button id="abc-copy-btn" class="btn-secondary-full" type="button">
+              Copiază pentru ședință
+            </button>
+            <button id="abc-new-entry" class="btn-link-subtle" type="button">
+              + Adaugă altă înregistrare
+            </button>
+          </div>
+        </div>
+
+        <div id="rec-nav-bar" class="wizard-nav-bar">
+          <button id="rec-prev-btn" class="btn-back-step" type="button" disabled>← Înapoi</button>
+          <button id="rec-next-btn" class="btn-next-step" type="button">Continuă →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- ECRAN 4: JURNAL & GRAFICE EVOLUȚIE    -->
+    <!-- ===================================== -->
+    <section class="app-view" id="view-journal" aria-hidden="true">
+      <header class="app-topbar">
+        <button class="top-back-btn js-go-home" type="button">← Acasă</button>
+        <span class="top-progress">Jurnal &amp; Evoluție</span>
+      </header>
+
+      <div class="view-body">
+        <div id="journal-demo-banner" class="demo-banner" hidden>
+          <strong>Exemplu demonstrativ (Cazul lui Victor)</strong>
+          <span>
+            Victor credea că este „trist tot timpul”. Graficul arată realitatea: intensitatea
+            fluctuează și există și momente de liniște. Adaugă prima ta înregistrare pentru graficul tău!
+          </span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <strong id="stat-total">0</strong>
+            <span>Înregistrări</span>
+          </div>
+          <div class="kpi-tile">
+            <strong id="stat-range">—</strong>
+            <span>Variație intensitate</span>
+          </div>
+          <div class="kpi-tile is-positive">
+            <strong id="stat-positive">0</strong>
+            <span>Liniște / Bucurie</span>
+          </div>
+        </div>
+
+        <div class="insight-card">
+          <span class="insight-label">Ce arată datele tale</span>
+          <p id="journal-insight-text"></p>
+        </div>
+
+        <!-- GRAFIC 1: Evoluția intensității în timp -->
+        <div class="chart-card">
+          <h3>Evoluția intensității în timp</h3>
+          <p class="chart-sub">Punctele colorate arată cum variază intensitatea (1–10) de la un moment la altul.</p>
+          <div id="chart-timeline" class="chart-host"></div>
+        </div>
+
+        <!-- GRAFIC 2: Frecvența și media pe emoții -->
+        <div class="chart-card">
+          <h3>Frecvență &amp; intensitate medie pe emoții</h3>
+          <p class="chart-sub">Observă ce teme cognitive se repetă cel mai des.</p>
+          <div id="chart-frequency" class="freq-host"></div>
+        </div>
+
+        <div class="journal-action-row">
+          <button id="journal-add-btn" class="btn-primary-full" type="button">+ Înregistrare nouă</button>
+          <div class="two-btn-row">
+            <button id="journal-copy-all" class="btn-secondary-full" type="button">Copiază pt. ședință</button>
+            <button id="journal-share-app" class="btn-secondary-full" type="button">Distribuie aplicația</button>
+          </div>
+        </div>
+
+        <h3 class="list-heading">Istoricul înregistrărilor</h3>
+        <div id="journal-entries-list" class="entries-list"></div>
+
+        <aside class="cabinet-mini-cta">
+          <strong>Vrei să lucrăm împreună pe tiparele observate în jurnal?</strong>
+          <p>Adrian-Francois Roșu • Psihoterapeut Cognitiv-Comportamental &amp; Nutriționist (Master UMFCD București) • 100% Online</p>
+          <a href="../../#contact" class="btn-primary-full">Programează discuția inițială online →</a>
+        </aside>
+      </div>
+    </section>
+
+    <div id="app-toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

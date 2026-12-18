@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Gânduri Automate">
+  <defs>
+    <linearGradient id="ga-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#082f3c"/>
+      <stop offset="100%" stop-color="#0f716f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#ga-bg)"/>
+  <!-- Nor de gând + linie de grafic calm -->
+  <path d="M150 280 C116 280 96 254 102 224 C108 196 134 178 164 182 C178 144 218 122 260 128 C306 134 338 168 344 206 C380 206 408 232 406 266 C404 298 378 320 344 320 H164 Z" fill="none" stroke="#78d6c6" stroke-width="18" stroke-linejoin="round"/>
+  <polyline points="154,264 208,216 258,248 314,196 360,224" fill="none" stroke="#f6a77d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="208" cy="216" r="11" fill="#ffffff"/>
+  <circle cx="314" cy="196" r="11" fill="#ffffff"/>
+</svg>

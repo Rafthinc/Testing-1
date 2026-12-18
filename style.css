@@ -646,6 +646,10 @@ h2 {
   gap: 22px;
 }
 
+.apps-grid.is-two-by-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .app-card {
   background: var(--white);
   border: 1.5px solid var(--line);
