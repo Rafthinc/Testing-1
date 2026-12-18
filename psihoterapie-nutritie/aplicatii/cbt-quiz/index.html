@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplicație PWA interactivă de testare a cunoștințelor din Terapia Cognitiv-Comportamentală (CBT)."
+    />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CBT Quiz" />
+
+    <title>CBT Quiz — Terapie Cognitiv-Comportamentală</title>
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Bara superioară globală + controale PWA -->
+      <header class="topbar">
+        <div class="brand">
+          <img src="./icons/icon.svg" alt="" class="brand-logo" width="32" height="32" />
+          <div class="brand-text">
+            <span class="brand-name">CBT Quiz</span>
+            <span class="brand-sub">Psihoterapie Cognitiv-Comportamentală</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="../../#aplicatii" class="btn btn-ghost btn-sm" style="text-decoration:none">← Înapoi pe site</a>
+          <span id="offline-badge" class="status-pill is-offline" hidden>Mod Offline</span>
+          <button id="pwa-install-btn" class="btn btn-outline btn-sm" type="button" hidden>
+            Instalează aplicația
+          </button>
+          <button
+            id="theme-toggle-btn"
+            class="icon-btn"
+            type="button"
+            aria-label="Comută tema de culoare"
+            title="Comută tema (Light / Dark)"
+          >
+            ☾
+          </button>
+        </div>
+      </header>
+
+      <!-- Banner actualizare Service Worker -->
+      <div id="pwa-update-banner" class="update-banner" role="status" hidden>
+        <span>Este disponibilă o versiune nouă a aplicației CBT Quiz.</span>
+        <button id="pwa-update-btn" class="btn btn-primary btn-sm" type="button">
+          Actualizează acum
+        </button>
+      </div>
+
+      <main class="container">
+        <!-- ======================== -->
+        <!-- ECRAN 1: START / CONFIG  -->
+        <!-- ======================== -->
+        <section class="screen active" id="start-screen" aria-labelledby="start-title">
+          <div class="hero-card">
+            <span class="eyebrow">Evaluare &amp; Consolidare Clinică</span>
+            <h1 id="start-title">Testează-ți cunoștințele de CBT</h1>
+            <p class="hero-subtitle">
+              Exersează identificarea distorsiunilor cognitive, modelul Beck &amp; ABC, tehnicile de
+              intervenție și conceptualizarea clinică, cu explicații detaliate pentru fiecare întrebare.
+            </p>
+
+            <div class="stats-grid" aria-label="Statistici personale">
+              <div class="stat-box">
+                <span class="stat-value" id="stat-total-quizzes">0</span>
+                <span class="stat-label">Sesiuni finalizate</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="stat-best-score">—</span>
+                <span class="stat-label">Cel mai bun scor</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-value" id="stat-avg-score">—</span>
+                <span class="stat-label">Media generală</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card config-card">
+            <h2 class="section-title">Configurează sesiunea</h2>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="category-select">Categorie CBT</label>
+                <select id="category-select" class="form-select"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="difficulty-select">Nivel de dificultate</label>
+                <select id="difficulty-select" class="form-select"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="count-select">Număr de întrebări</label>
+                <select id="count-select" class="form-select">
+                  <option value="5">5 întrebări (Rapid)</option>
+                  <option value="10" selected>10 întrebări (Standard)</option>
+                  <option value="0">Toate întrebările disponibile</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="available-count-badge" class="availability-note"></p>
+
+            <div class="actions-row">
+              <button id="start-btn" class="btn btn-primary btn-lg" type="button">
+                Începe Quiz-ul CBT
+              </button>
+            </div>
+          </div>
+
+          <section id="history-section" class="card history-card" hidden>
+            <div class="card-header-row">
+              <h2 class="section-title">Sesiuni recente</h2>
+              <button id="clear-history-btn" class="btn btn-ghost btn-sm" type="button">
+                Șterge istoricul
+              </button>
+            </div>
+            <ul id="history-list" class="history-list"></ul>
+          </section>
+        </section>
+
+        <!-- ======================== -->
+        <!-- ECRAN 2: QUIZ ACTIV      -->
+        <!-- ======================== -->
+        <section class="screen" id="quiz-screen" aria-hidden="true">
+          <div class="card quiz-card">
+            <div class="quiz-meta-top">
+              <div class="pill-group">
+                <span id="quiz-category-badge" class="badge badge-category">Categorie</span>
+                <span id="quiz-difficulty-badge" class="badge badge-difficulty">Nivel</span>
+              </div>
+              <button id="quit-quiz-btn" class="btn btn-ghost btn-sm" type="button">
+                ← Meniu
+              </button>
+            </div>
+
+            <div class="quiz-status-bar">
+              <span id="quiz-progress-text" class="progress-text">Întrebarea 1 din 10</span>
+              <div class="quiz-metrics">
+                <span id="quiz-score-badge" class="metric-pill">Scor: 0</span>
+                <span id="quiz-timer" class="metric-pill metric-timer" aria-label="Timp scurs">00:00</span>
+              </div>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div id="quiz-progress-fill" class="progress-fill"></div>
+            </div>
+
+            <h2 id="question-text" class="question-prompt"></h2>
+
+            <div id="options-container" class="options-list" role="group" aria-label="Opțiuni de răspuns"></div>
+
+            <p class="keyboard-hint">Sfat: poți folosi tastele 1–4 pentru răspuns și Enter pentru a continua.</p>
+
+            <div id="feedback-panel" class="feedback-panel" role="status" aria-live="polite" hidden>
+              <h3 id="feedback-title" class="feedback-title"></h3>
+              <p id="feedback-explanation" class="feedback-explanation"></p>
+              <p id="feedback-reference" class="feedback-reference" hidden></p>
+            </div>
+
+            <div class="quiz-footer">
+              <button id="next-btn" class="btn btn-primary btn-lg" type="button" hidden>
+                Întrebarea următoare →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================== -->
+        <!-- ECRAN 3: REZULTATE       -->
+        <!-- ======================== -->
+        <section class="screen" id="result-screen" aria-hidden="true">
+          <div class="card result-hero-card">
+            <div class="score-ring-wrapper">
+              <svg class="score-ring" viewBox="0 0 128 128" width="144" height="144" aria-hidden="true">
+                <circle class="score-ring-bg" cx="64" cy="64" r="54"></circle>
+                <circle id="score-ring-progress" class="score-ring-fg" cx="64" cy="64" r="54"></circle>
+              </svg>
+              <div class="score-ring-center">
+                <span id="result-percentage" class="score-percentage">0%</span>
+                <span id="result-fraction" class="score-fraction">0 / 0</span>
+              </div>
+            </div>
+
+            <div class="result-summary-text">
+              <h2 id="result-title">Rezultat</h2>
+              <p id="result-message" class="hero-subtitle"></p>
+
+              <div class="result-kpi-row">
+                <div class="kpi-chip">
+                  <span class="kpi-label">Corecte</span>
+                  <strong id="result-correct" class="kpi-value is-good">0</strong>
+                </div>
+                <div class="kpi-chip">
+                  <span class="kpi-label">Greșite</span>
+                  <strong id="result-incorrect" class="kpi-value is-bad">0</strong>
+                </div>
+                <div class="kpi-chip">
+                  <span class="kpi-label">Durată</span>
+                  <strong id="result-time" class="kpi-value">00:00</strong>
+                </div>
+              </div>
+
+              <div class="actions-row">
+                <button id="retry-btn" class="btn btn-primary" type="button">
+                  Încearcă din nou
+                </button>
+                <button id="home-btn" class="btn btn-outline" type="button">
+                  Meniu principal
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Performanță pe domenii CBT</h3>
+            <div id="category-breakdown-list" class="breakdown-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h3 class="section-title">Revizuirea răspunsurilor</h3>
+              <div class="filter-tabs" role="tablist">
+                <button id="review-filter-all" class="filter-tab is-active" type="button">Toate</button>
+                <button id="review-filter-wrong" class="filter-tab" type="button">Doar greșite</button>
+              </div>
+            </div>
+            <div id="review-list" class="review-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

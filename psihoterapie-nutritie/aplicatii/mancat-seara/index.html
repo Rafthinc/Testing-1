@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Simulator interactiv CBT & Nutriție pentru protocolul mâncatului de seară — exersează pas cu pas restructurarea cognitivă și deciziile nutriționale."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ora 22:15 CBT" />
+
+    <title>Ora 22:15 — Simulator Interactiv CBT &amp; Nutriție</title>
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="./icons/icon.svg" alt="" class="brand-logo" width="32" height="32" />
+          <div class="brand-text">
+            <span class="brand-name">Ora 22:15</span>
+            <span class="brand-sub">Simulator CBT &amp; Nutriție</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="../../#aplicatii" class="btn btn-ghost btn-sm">← Înapoi pe site</a>
+          <span id="offline-badge" class="pill-offline" hidden>Offline</span>
+          <button id="pwa-install-btn" class="btn btn-outline btn-sm" type="button" hidden>
+            Instalează aplicația
+          </button>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- ============================ -->
+        <!-- ECRAN 1: INTRO / COPERTĂ VN  -->
+        <!-- ============================ -->
+        <section class="screen active" id="intro-screen" aria-labelledby="intro-title">
+          <div class="intro-card">
+            <div class="intro-top-badges">
+              <span class="eyebrow">Intervenție Interactivă • 3 min</span>
+              <span id="intro-endings-badge" class="endings-pill">Finaluri explorate: 0 / 4</span>
+            </div>
+
+            <h1 id="intro-title">Protocolul Mâncatului de Seară</h1>
+            <p class="intro-lead">
+              Este <strong>22:15</strong>, casa s-a liniștit și apare impulsul brusc de a deschide
+              frigiderul. Experimentează în timp real cum funcționează o intervenție combinată de
+              <strong>Terapie Cognitiv-Comportamentală (CBT)</strong> și <strong>Nutriție</strong> —
+              fără vinovăție și fără diete restrictive.
+            </p>
+
+            <div class="feature-grid">
+              <div class="feature-item">
+                <span class="feature-icon" aria-hidden="true">⏸</span>
+                <div>
+                  <strong>Stop-cadru pe gânduri</strong>
+                  <p>Recunoști gândurile de permisiune și capcana „totul sau nimic”.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon" aria-hidden="true">⚖</span>
+                <div>
+                  <strong>Foame fizică vs. emoțională</strong>
+                  <p>Vezi concret cum alegi între o gustare proteică și Urge Surfing.</p>
+                </div>
+              </div>
+              <div class="feature-item">
+                <span class="feature-icon" aria-hidden="true">↺</span>
+                <div>
+                  <strong>4 finaluri &amp; Rollback</strong>
+                  <p>Poți reveni la pasul anterior ca să testezi efectul fiecărei alegeri.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="intro-actions">
+              <button id="start-sim-btn" class="btn btn-primary btn-lg" type="button">
+                Intră în scenariul de la 22:15 →
+              </button>
+              <a
+                id="intro-video-link"
+                class="btn btn-outline"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                Vezi explicația video
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================ -->
+        <!-- ECRAN 2: SCENA VISUAL NOVEL  -->
+        <!-- ============================ -->
+        <section class="screen" id="stage-screen" aria-hidden="true">
+          <!-- HUD Indicatori Clinici -->
+          <div class="hud-card" aria-label="Indicatori clinici în timp real">
+            <div class="meter-item">
+              <div class="meter-head">
+                <span>Impuls alimentar</span>
+                <strong id="meter-craving-val">78%</strong>
+              </div>
+              <div class="meter-track">
+                <div id="meter-craving-bar" class="meter-fill is-craving" style="width: 78%"></div>
+              </div>
+            </div>
+
+            <div class="meter-item">
+              <div class="meter-head">
+                <span>Claritate CBT</span>
+                <strong id="meter-clarity-val">30%</strong>
+              </div>
+              <div class="meter-track">
+                <div id="meter-clarity-bar" class="meter-fill is-clarity" style="width: 30%"></div>
+              </div>
+            </div>
+
+            <div class="meter-item">
+              <div class="meter-head">
+                <span>Echilibru</span>
+                <strong id="meter-balance-val">40%</strong>
+              </div>
+              <div class="meter-track">
+                <div id="meter-balance-bar" class="meter-fill is-balance" style="width: 40%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scenă ilustrată + Caseta de dialog VN -->
+          <article class="vn-frame">
+            <div class="scene-viewport">
+              <div id="scene-svg-host" class="scene-svg-host"></div>
+              <div class="scene-overlay-top">
+                <span id="scene-act" class="scene-pill">Actul I</span>
+                <span id="scene-clock" class="scene-clock">22:15</span>
+              </div>
+            </div>
+
+            <div id="dialogue-box" class="dialogue-box" title="Click pentru a afișa instant tot textul">
+              <div class="speaker-row">
+                <span id="speaker-avatar-badge" class="speaker-avatar">S</span>
+                <div class="speaker-meta">
+                  <strong id="speaker-name">Scenariu</strong>
+                  <span id="speaker-role">Contextul serii</span>
+                </div>
+                <span class="tap-hint">Click pt. text complet</span>
+              </div>
+
+              <p id="dialogue-text" class="dialogue-text" aria-live="polite"></p>
+
+              <div id="clinical-note-box" class="clinical-note" hidden>
+                <span class="clinical-note-label">De ce contează (CBT &amp; Nutriție)</span>
+                <p id="clinical-note-text"></p>
+              </div>
+            </div>
+
+            <div id="choices-container" class="choices-list" role="group" aria-label="Alegerile tale"></div>
+
+            <div class="vn-toolbar">
+              <div class="vn-toolbar-left">
+                <button id="vn-back-btn" class="btn btn-outline btn-sm" type="button" disabled>
+                  ← Pasul anterior
+                </button>
+                <button id="vn-restart-btn" class="btn btn-ghost btn-sm" type="button">
+                  ↺ Reîncepe
+                </button>
+              </div>
+
+              <label class="toggle-label">
+                <input id="hints-toggle" type="checkbox" checked />
+                <span>Indicii CBT pe opțiuni</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Bara de pași protocol deblocați -->
+          <div class="protocol-bar">
+            <div class="protocol-bar-head">
+              <span>Pași ai protocolului exersați</span>
+              <strong id="protocol-counter">0 / 6</strong>
+            </div>
+            <div id="protocol-chips" class="protocol-chips"></div>
+          </div>
+        </section>
+
+        <!-- ============================ -->
+        <!-- ECRAN 3: RAPORT & CABINET    -->
+        <!-- ============================ -->
+        <section class="screen" id="summary-screen" aria-hidden="true">
+          <div class="summary-hero">
+            <div class="intro-top-badges">
+              <span id="summary-ending-badge" class="ending-badge">Final</span>
+              <span id="summary-endings-counter" class="endings-pill">Finaluri explorate: 1 / 4</span>
+            </div>
+
+            <h2 id="summary-title">Rezultat</h2>
+            <p id="summary-text" class="summary-lead"></p>
+
+            <div class="takeaway-box">
+              <span class="takeaway-label">Principiul cheie de reținut</span>
+              <p id="summary-takeaway"></p>
+            </div>
+
+            <div class="summary-kpis">
+              <div class="kpi-box">
+                <span>Impuls final</span>
+                <strong id="summary-craving">0%</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Claritate CBT</span>
+                <strong id="summary-clarity">0%</strong>
+              </div>
+              <div class="kpi-box">
+                <span>Echilibru</span>
+                <strong id="summary-balance">0%</strong>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button id="replay-sim-btn" class="btn btn-primary" type="button">
+                ↺ Explorează un alt scenariu
+              </button>
+              <button id="copy-protocol-btn" class="btn btn-outline" type="button">
+                Copiază protocolul tău
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Pașii protocolului aplicați în această rundă</h3>
+            <ul id="summary-protocol-list" class="protocol-step-list"></ul>
+          </div>
+
+          <div class="card">
+            <h3 class="section-title">Harta deciziilor tale</h3>
+            <ol id="summary-decision-list" class="decision-list"></ol>
+          </div>
+
+          <!-- Card etic de prezentare cabinet (configurabil din js/config/AppConfig.js) -->
+          <aside class="cta-card" aria-labelledby="cta-headline">
+            <span class="eyebrow">Sprijin personalizat • CBT &amp; Nutriție</span>
+            <h3 id="cta-headline">Te regăsești în acest tipar de seară?</h3>
+            <p id="cta-description"></p>
+            <div class="cta-specialist">
+              <strong id="cta-specialist-name"></strong>
+              <span id="cta-credentials"></span>
+            </div>
+            <div class="cta-actions">
+              <a id="cta-booking-link" class="btn btn-primary" href="#contact-cabinet">
+                Programează o ședință de evaluare
+              </a>
+              <a
+                id="cta-video-link"
+                class="btn btn-outline"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                Vezi explicația video
+              </a>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

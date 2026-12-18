@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Visual Novel interactiv CBT & Nutriție pentru telefon: cum apar și cum restructurezi gândurile automate despre dulce imediat ce ajungi acasă."
+    />
+    <meta name="theme-color" content="#1e293b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="18:15 Dulce CBT" />
+
+    <title>18:15 — Pofta de Dulce | Visual Novel CBT</title>
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Cadru 9:16 pe desktop, 100% fullscreen pe telefon -->
+    <div class="phone-viewport">
+      <!-- ======================== -->
+      <!-- ECRAN 1: COPERTĂ STORY   -->
+      <!-- ======================== -->
+      <section class="vn-screen active" id="cover-screen" aria-labelledby="cover-title">
+        <img
+          src="./assets/scenes/scene-home-arrival.jpg"
+          alt="Elena ajungând acasă după muncă"
+          class="cover-bg-img"
+        />
+        <div class="cover-scrim"></div>
+
+        <div class="cover-top">
+          <span class="cover-pill">Visual Novel • CBT &amp; Nutriție</span>
+          <div class="cover-top-right">
+            <span id="offline-pill" class="cover-pill is-offline" hidden>Offline</span>
+            <button id="pwa-install-btn" class="cover-install-btn" type="button" hidden>
+              Instalează
+            </button>
+          </div>
+        </div>
+
+        <div class="cover-bottom">
+          <span id="cover-endings-badge" class="cover-endings-pill">Finaluri explorate: 0 / 4</span>
+          <h1 id="cover-title">18:15 — Pofta de Dulce</h1>
+          <p class="cover-subtitle">
+            Abia ai intrat pe ușă după o zi lungă și primul gând automat apare instant:
+            <em>„Am nevoie de ceva dulce ACUM.”</em> Alege reacția Elenei și vezi ce schimbă
+            intervenția CBT + Nutriție.
+          </p>
+
+          <button id="cover-start-btn" class="btn-primary-vn" type="button">
+            Începe povestea (2–3 min) ▸
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================== -->
+      <!-- ECRAN 2: SCENĂ VN 9:16   -->
+      <!-- ======================== -->
+      <section class="vn-screen" id="stage-screen" aria-hidden="true">
+        <!-- Imagine full-bleed 9:16 -->
+        <img
+          id="vn-scene-img"
+          class="vn-scene-img"
+          src="./assets/scenes/scene-home-arrival.jpg"
+          alt="Scenă Visual Novel CBT"
+        />
+
+        <!-- HUD compact sus -->
+        <header class="vn-hud">
+          <div class="vn-hud-top">
+            <div class="vn-chapter-wrap">
+              <span id="vn-clock" class="vn-clock">18:15</span>
+              <span id="vn-chapter" class="vn-chapter">Sosirea acasă</span>
+            </div>
+
+            <div class="vn-controls">
+              <button
+                id="vn-back-btn"
+                class="hud-icon-btn"
+                type="button"
+                title="Pasul anterior (Rollback)"
+                aria-label="Pasul anterior"
+                disabled
+              >
+                ←
+              </button>
+              <button
+                id="vn-tags-btn"
+                class="hud-icon-btn is-active"
+                type="button"
+                title="Arată/ascunde etichetele CBT"
+                aria-pressed="true"
+              >
+                CBT
+              </button>
+              <button
+                id="vn-restart-btn"
+                class="hud-icon-btn"
+                type="button"
+                title="Reîncepe povestea"
+                aria-label="Reîncepe povestea"
+              >
+                ↺
+              </button>
+            </div>
+          </div>
+
+          <div class="vn-meters" aria-label="Indicatori interni">
+            <div class="vn-meter">
+              <div class="vn-meter-label">
+                <span>Poftă</span>
+                <strong id="hud-craving-val">82%</strong>
+              </div>
+              <div class="vn-meter-track">
+                <div id="hud-craving-bar" class="vn-meter-fill is-craving" style="width: 82%"></div>
+              </div>
+            </div>
+
+            <div class="vn-meter">
+              <div class="vn-meter-label">
+                <span>Claritate</span>
+                <strong id="hud-clarity-val">25%</strong>
+              </div>
+              <div class="vn-meter-track">
+                <div id="hud-clarity-bar" class="vn-meter-fill is-clarity" style="width: 25%"></div>
+              </div>
+            </div>
+
+            <div class="vn-meter">
+              <div class="vn-meter-label">
+                <span>Liniște</span>
+                <strong id="hud-calm-val">35%</strong>
+              </div>
+              <div class="vn-meter-track">
+                <div id="hud-calm-bar" class="vn-meter-fill is-calm" style="width: 35%"></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Zonă mediană: bulă gând automat + opțiuni plutitoare -->
+        <div class="vn-middle-layer">
+          <div id="vn-thought-bubble" class="vn-thought-bubble" hidden></div>
+          <div id="vn-choices-overlay" class="vn-choices-overlay" role="group" aria-label="Alegeri" hidden></div>
+        </div>
+
+        <!-- Caseta de dialog frosted-glass jos (stil Ren'Py / anime VN) -->
+        <div id="vn-dialogue-box" class="vn-dialogue-box" role="button" tabindex="0">
+          <div class="vn-dialogue-header">
+            <span id="vn-speaker-name" class="vn-speaker-name speaker-elena">Elena</span>
+          </div>
+          <p id="vn-dialogue-text" class="vn-dialogue-text" aria-live="polite"></p>
+          <div id="vn-continue-indicator" class="vn-continue-indicator" hidden>
+            Atinge pentru a continua ▾
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== -->
+      <!-- ECRAN 3: JURNAL & FINAL  -->
+      <!-- ======================== -->
+      <section class="vn-screen ending-sheet" id="ending-screen" aria-hidden="true">
+        <div class="ending-inner">
+          <div class="ending-top-row">
+            <span id="end-badge" class="ending-badge">Final</span>
+            <span id="end-discovered" class="ending-count">1 / 4 finaluri</span>
+          </div>
+
+          <h2 id="end-title">Rezultat</h2>
+          <p id="end-summary" class="ending-summary"></p>
+
+          <div class="ending-takeaway">
+            <span class="ending-kicker">Principiul CBT &amp; Nutriție de reținut</span>
+            <p id="end-takeaway"></p>
+          </div>
+
+          <div class="ending-kpis">
+            <div class="ending-kpi">
+              <span>Poftă</span>
+              <strong id="end-craving">0%</strong>
+            </div>
+            <div class="ending-kpi">
+              <span>Claritate</span>
+              <strong id="end-clarity">0%</strong>
+            </div>
+            <div class="ending-kpi">
+              <span>Liniște</span>
+              <strong id="end-calm">0%</strong>
+            </div>
+          </div>
+
+          <div class="ending-block">
+            <h3>Jurnalul tău de restructurare CBT</h3>
+            <div id="end-reframe-list" class="reframe-list"></div>
+          </div>
+
+          <div class="ending-actions">
+            <button id="end-replay-btn" class="btn-primary-vn" type="button">
+              ↺ Explorează o altă alegere
+            </button>
+            <button id="end-copy-btn" class="btn-secondary-vn" type="button">
+              Copiază jurnalul CBT
+            </button>
+          </div>
+
+          <aside class="cabinet-cta">
+            <span class="ending-kicker">Cabinet CBT &amp; Nutriție</span>
+            <h3 id="cta-title"></h3>
+            <p id="cta-body"></p>
+            <div class="cabinet-meta">
+              <strong id="cta-name"></strong>
+              <span id="cta-creds"></span>
+            </div>
+            <div class="cabinet-links">
+              <a id="cta-book-link" class="btn-primary-vn" href="#contact-cabinet"></a>
+              <a
+                id="cta-video-link"
+                class="btn-secondary-vn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              ></a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./dist/main.js"></script>
+  </body>
+</html>

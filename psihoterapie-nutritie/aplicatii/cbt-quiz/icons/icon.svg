@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CBT Quiz Icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#115e59" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <!-- Triunghiul Cognitiv CBT: Gânduri - Emoții - Comportamente -->
+  <polygon
+    points="256,112 388,348 124,348"
+    fill="none"
+    stroke="#99f6e4"
+    stroke-width="18"
+    stroke-linejoin="round"
+  />
+  <circle cx="256" cy="112" r="34" fill="#ffffff" />
+  <circle cx="388" cy="348" r="34" fill="#5eead4" />
+  <circle cx="124" cy="348" r="34" fill="#5eead4" />
+  <!-- Bifa de restructurare / quiz în centru -->
+  <path
+    d="M214 274 L244 304 L302 242"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="24"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
