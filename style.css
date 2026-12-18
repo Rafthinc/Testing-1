@@ -907,6 +907,71 @@ h2 {
   margin: 0 0 16px;
 }
 
+/* ---------- FAQ Section ---------- */
+.faq-section {
+  background: var(--paper);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+  max-width: 860px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 24px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(15, 113, 111, 0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-item summary {
+  font-weight: 700;
+  font-size: 1.02rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--foam);
+  color: var(--sea);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.faq-item p {
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
 /* ---------- Contact ---------- */
 .contact {
   padding: 64px 0 40px;

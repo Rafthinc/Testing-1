@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://psihoterapie-nutritie.ro/sitemap.xml
