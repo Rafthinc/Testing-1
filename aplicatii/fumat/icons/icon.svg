@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Fără Țigări">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d3a46"/>
+      <stop offset="100%" stop-color="#05181f"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78d6c6"/>
+      <stop offset="100%" stop-color="#f6a77d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="158" fill="none" stroke="url(#ring)" stroke-width="24"/>
+  <path d="M188 262c0-48 30-86 68-108 38 22 68 60 68 108 0 42-30 74-68 74s-68-32-68-74z" fill="#78d6c6" opacity="0.22"/>
+  <path d="M256 172c0 0-48 44-48 92 0 28 21 50 48 50s48-22 48-50c0-48-48-92-48-92z" fill="none" stroke="#78d6c6" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 226v88" stroke="#f6a77d" stroke-width="14" stroke-linecap="round"/>
+</svg>

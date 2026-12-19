@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071f27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fără Țigări" />
+  <meta
+    name="description"
+    content="Ghid interactiv gratuit pentru renunțarea sau reducerea fumatului: respirație SOS 4-4-6, valul poftei de 5 minute, auto-dialog socratic, balanța 2×2 și lanțul poftei. 100% privat, fără cont."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/aplicatii/fumat/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fără Țigări — Ghid Interactiv | psihoterapie-nutritie.ro" />
+  <meta
+    property="og:description"
+    content="Îți vine să aprinzi o țigară acum? În 5 minute pofta trece. Respirație ghidată, auto-dialog socratic și tehnici practice de psihoterapie cognitiv-comportamentală."
+  />
+  <meta property="og:url" content="https://psihoterapie-nutritie.ro/aplicatii/fumat/" />
+  <meta property="og:image" content="https://psihoterapie-nutritie.ro/og-image.png" />
+
+  <title>Fără Țigări — Ghid Interactiv | Adrian-Francois Roșu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="desktop-backdrop">
+    <main class="phone-shell" aria-label="Fără Țigări — Ghid Interactiv">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <a id="btn-top-back" class="top-back" href="../../#aplicatii">← psihoterapie-nutritie.ro</a>
+        <span id="top-bar-title" class="top-title" hidden>psihoterapie-nutritie.ro</span>
+        <button id="btn-install" class="install-btn" type="button" hidden>Instalează</button>
+      </header>
+
+      <!-- Scrollable content area -->
+      <div class="phone-scroll">
+        <!-- ========================================================== -->
+        <!-- VIEW 1: HOME (Hook urgent optimizat pentru telefon & Reels) -->
+        <!-- ========================================================== -->
+        <section id="view-home" class="app-view is-active">
+          <div class="hero-card">
+            <span class="hero-eyebrow">Psihoterapie Cognitiv-Comportamentală</span>
+            <h1 class="hero-title">Îți vine să aprinzi o țigară acum?</h1>
+            <p class="hero-sub">
+              Pofta fizică atinge vârful în <strong>5 minute</strong> și apoi scade singură.
+              Nu trebuie să te lupți cu ea — traverseaz-o pas cu pas.
+            </p>
+            <button id="btn-home-sos" class="sos-cta-btn" type="button">
+              <span class="sos-pulse-dot" aria-hidden="true"></span>
+              <span>
+                <strong>SOS Poftă · 5 minute</strong>
+                <small>Respirație 4-4-6 + cronometru + distragere</small>
+              </span>
+              <span class="sos-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Metrici rapide -->
+          <div class="home-stats" aria-label="Statistici rapide">
+            <div class="mini-stat">
+              <span class="mini-stat-label">Zile contorizate</span>
+              <strong id="home-stat-days">—</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Cost / lună</span>
+              <strong id="home-stat-saved">0 lei/lună</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">Valuri depășite</span>
+              <strong id="home-stat-waves">0</strong>
+            </div>
+          </div>
+
+          <!-- Meniu 2x2 module -->
+          <div class="module-grid" aria-label="Instrumente interactive">
+            <button class="module-card" type="button" data-view-target="view-socratic">
+              <span class="module-icon" aria-hidden="true">💬</span>
+              <strong>Auto-dialog Socratic</strong>
+              <small>Pune sub semnul întrebării gândul „doar una”</small>
+            </button>
+
+            <button class="module-card" type="button" data-view-target="view-ada">
+              <span class="module-icon" aria-hidden="true">⚖️</span>
+              <strong>Balanța 2×2</strong>
+              <small>Avantaje și dezavantaje reale pe termen lung</small>
+            </button>
+
+            <button class="module-card" type="button" data-view-target="view-chain">
+              <span class="module-icon" aria-hidden="true">🔗</span>
+              <strong>Lanțul Poftei</strong>
+              <small>Observă declanșatorul și punctul de alegere</small>
+            </button>
+
+            <button class="module-card" type="button" data-view-target="view-progress">
+              <span class="module-icon" aria-hidden="true">🧭</span>
+              <strong>Progres &amp; Scăpări</strong>
+              <small>Economii, valori și resetare fără autocritică</small>
+            </button>
+          </div>
+
+          <p class="privacy-note">
+            100% privat · Fără cont · Datele rămân exclusiv în telefonul tău.<br />
+            Inspirat din protocolul clinic Liese &amp; Beck (2022).
+          </p>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 2: SOS POFTĂ (Respirație 4-4-6 + Urge Surfing 5 min)  -->
+        <!-- ========================================================== -->
+        <section id="view-sos" class="app-view" hidden>
+          <div class="section-intro">
+            <h2>Traversează valul poftei</h2>
+            <p>Urmează cercul de respirație timp de câteva cicluri — corpul tău își reduce automat alerta.</p>
+          </div>
+
+          <div class="breath-stage">
+            <div id="breath-circle" class="breath-circle" role="status" aria-live="polite">
+              <span id="breath-phase-count" class="breath-count">4-4-6</span>
+              <span id="breath-phase-label" class="breath-label">RESPIRĂ</span>
+              <span id="breath-phase-hint" class="breath-hint">Apasă pentru a începe</span>
+            </div>
+            <button id="btn-breath-toggle" class="primary-btn" type="button">Pornește respirația 4-4-6</button>
+          </div>
+
+          <div class="card-panel">
+            <div class="urge-head">
+              <div>
+                <span class="field-label">Valul poftei (5 minute)</span>
+                <strong id="urge-timer-display" class="urge-time">05:00</strong>
+              </div>
+              <div class="urge-btns">
+                <button id="btn-urge-toggle" class="ghost-btn" type="button">Pornește 5 min</button>
+                <button id="btn-urge-reset" class="ghost-btn" type="button">Reset</button>
+              </div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="urge-progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">Amână și distrage-ți atenția</h3>
+            <div id="sos-checklist" class="dd-list"></div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">De ce alegi să fii liber(ă)</h3>
+            <div id="sos-values-list" class="chips-wrap"></div>
+          </div>
+
+          <button id="btn-sos-survived" class="success-btn" type="button">
+            Am depășit valul poftei ✓
+          </button>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 3: AUTO-DIALOG SOCRATIC (Form 2.1 + Trucul „doar”)    -->
+        <!-- ========================================================== -->
+        <section id="view-socratic" class="app-view" hidden>
+          <div class="section-intro">
+            <h2>Auto-dialog Socratic</h2>
+            <p>Alege gândul automat care a apărut și verifică-l calm, cu 3 întrebări ghidate.</p>
+          </div>
+
+          <div id="thought-picker" class="thought-picker"></div>
+
+          <div id="custom-thought-wrap" class="card-panel" hidden>
+            <label class="field-label" for="custom-thought-input">Gândul tău automat</label>
+            <textarea
+              id="custom-thought-input"
+              class="app-textarea"
+              rows="2"
+              placeholder="Ex: „Merit doar o țigară după ziua asta grea.”"
+            ></textarea>
+          </div>
+
+          <div class="card-panel is-highlight">
+            <div class="badge-row">
+              <span id="socratic-category-badge" class="mini-badge is-warm">Gând de permisiune</span>
+            </div>
+            <p id="socratic-category-hint" class="muted-small"></p>
+            <blockquote id="socratic-active-text" class="active-thought"></blockquote>
+            <p id="socratic-tip-box" class="tip-box"></p>
+
+            <div id="socratic-strip-box" class="strip-box" hidden>
+              <strong>Fără cuvântul care minimalizează („doar” / „puțin”):</strong>
+              <span id="socratic-strip-result"></span>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">3 întrebări de descoperire ghidată</h3>
+            <div id="socratic-questions-list" class="socratic-list"></div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">Răspuns realist de autocontrol</h3>
+            <p class="muted-small">Alege o variantă sau scrie cu propriile cuvinte:</p>
+            <div id="reframe-suggestions" class="suggestions-wrap"></div>
+            <textarea
+              id="reframe-input"
+              class="app-textarea"
+              rows="3"
+              placeholder="Scrie gândul alternativ echilibrat..."
+            ></textarea>
+            <button id="btn-save-thought-card" class="primary-btn" type="button">
+              Salvează cardul în jurnal
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 4: BALANȚA 2×2 (Advantages–Disadvantages Analysis)    -->
+        <!-- ========================================================== -->
+        <section id="view-ada" class="app-view" hidden>
+          <div class="section-intro">
+            <h2>Balanța Avantaje–Dezavantaje</h2>
+            <p>Pune pe hârtie atât ce îți place acum la țigară, cât și costul real pe termen lung.</p>
+          </div>
+
+          <div class="summary-banner">
+            <p id="ada-summary-text"></p>
+          </div>
+
+          <div id="ada-tabs" class="ada-grid-tabs" role="tablist" aria-label="Cele 4 cadrane ale balanței">
+            <button class="ada-tab is-smoke-pro" type="button" data-ada-tab="smokePros">
+              <span class="ada-tab-label">Avantaje<br />să fumez</span>
+              <strong class="ada-count">0</strong>
+            </button>
+            <button class="ada-tab is-smoke-con" type="button" data-ada-tab="smokeCons">
+              <span class="ada-tab-label">Dezavantaje<br />să fumez</span>
+              <strong class="ada-count">0</strong>
+            </button>
+            <button class="ada-tab is-quit-pro is-active" type="button" data-ada-tab="quitPros">
+              <span class="ada-tab-label">Avantaje<br />să mă las</span>
+              <strong class="ada-count">0</strong>
+            </button>
+            <button class="ada-tab is-quit-con" type="button" data-ada-tab="quitCons">
+              <span class="ada-tab-label">Temeri<br />să mă las</span>
+              <strong class="ada-count">0</strong>
+            </button>
+          </div>
+
+          <div class="card-panel">
+            <h3 id="ada-panel-title" class="panel-title">Avantaje dacă mă las / reduc</h3>
+            <div id="ada-panel-list" class="ada-list"></div>
+
+            <div class="inline-add">
+              <input
+                id="ada-custom-input"
+                class="app-input"
+                type="text"
+                placeholder="Adaugă un motiv personal..."
+              />
+              <button id="btn-ada-add" class="ghost-btn is-accent" type="button">Adaugă</button>
+            </div>
+
+            <p class="muted-small" style="margin-top: 12px;">Sugestii rapide:</p>
+            <div id="ada-preset-chips" class="chips-wrap"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 5: LANȚUL POFTEI (Functional Chain Analysis)          -->
+        <!-- ========================================================== -->
+        <section id="view-chain" class="app-view" hidden>
+          <div class="section-intro">
+            <h2>Lanțul Poftei</h2>
+            <p>Orice poftă urmează un traseu previzibil. Identifică exact unde apare <strong>punctul de alegere</strong>.</p>
+          </div>
+
+          <div class="card-panel">
+            <span class="field-label">1. Declanșator</span>
+            <div id="chain-triggers" class="chips-wrap"></div>
+            <input
+              id="chain-custom-trigger"
+              class="app-input"
+              type="text"
+              placeholder="Sau scrie alt declanșator..."
+              style="margin-top: 8px;"
+            />
+
+            <label class="field-label" for="chain-thought-input" style="margin-top: 12px;">2. Gând automat apărut</label>
+            <input
+              id="chain-thought-input"
+              class="app-input"
+              type="text"
+              placeholder="Ex: „Am nevoie de o pauză cu o țigară.”"
+            />
+
+            <div class="range-row">
+              <label class="field-label" for="chain-urge-range">3. Intensitatea poftei</label>
+              <strong id="chain-urge-value">7/10</strong>
+            </div>
+            <input id="chain-urge-range" class="app-range" type="range" min="1" max="10" value="7" />
+          </div>
+
+          <!-- Flowchart vizual -->
+          <div class="flowchart" aria-label="Harta lanțului comportamental">
+            <div class="flow-node">
+              <small>Declanșator</small>
+              <strong id="chain-flow-trigger">Cafeaua de dimineață</strong>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node">
+              <small>Gând automat</small>
+              <strong id="chain-flow-thought">„Doar una acum…”</strong>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node is-urge">
+              <small>Impuls fizic</small>
+              <strong id="chain-flow-urge">Poftă 7/10</strong>
+            </div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node is-choice">
+              <small>PUNCT DE ALEGERE</small>
+              <strong>Poți pausa 5 minute înainte să decizi</strong>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <label class="field-label" for="chain-alt-input">Alternativa sănătoasă aleasă</label>
+            <input
+              id="chain-alt-input"
+              class="app-input"
+              type="text"
+              placeholder="Ex: Apă rece + 3 minute de respirație"
+            />
+            <div class="two-btn-row">
+              <button id="btn-chain-save-delayed" class="success-btn" type="button">Am amânat ✓</button>
+              <button id="btn-chain-save-smoked" class="ghost-btn" type="button">Am fumat (notez)</button>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">Lanțuri salvate recent</h3>
+            <div id="chain-history-list" class="history-list"></div>
+          </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- VIEW 6: PROGRES, VALORI & SCĂPĂRI (AVE)                    -->
+        <!-- ========================================================== -->
+        <section id="view-progress" class="app-view" hidden>
+          <div class="section-intro">
+            <h2>Progres, Valori &amp; Sprijin</h2>
+            <p>Tu alegi ritmul: oprire completă, reducere treptată sau simplă explorare.</p>
+          </div>
+
+          <div class="card-panel">
+            <span class="field-label">Obiectivul tău actual</span>
+            <div id="goal-selector" class="goal-tabs">
+              <button type="button" data-goal="quit">Oprire completă</button>
+              <button type="button" data-goal="reduce">Reducere</button>
+              <button type="button" data-goal="explore">Explorez</button>
+            </div>
+
+            <div class="input-pair">
+              <div>
+                <label class="field-label" for="input-cigs-day">Țigări / zi</label>
+                <input id="input-cigs-day" class="app-input" type="number" min="1" max="100" value="15" />
+              </div>
+              <div>
+                <label class="field-label" for="input-pack-price">Preț pachet (lei)</label>
+                <input id="input-pack-price" class="app-input" type="number" min="1" max="200" value="28" />
+              </div>
+            </div>
+
+            <div class="cost-grid">
+              <div class="cost-box">
+                <small>Cheltuială / lună</small>
+                <strong id="stat-monthly-cost">0 lei</strong>
+              </div>
+              <div class="cost-box">
+                <small>Cheltuială / an</small>
+                <strong id="stat-yearly-cost">0 lei</strong>
+              </div>
+            </div>
+
+            <div class="streak-grid">
+              <div class="streak-box">
+                <strong id="stat-streak-days">0</strong>
+                <small>Zile</small>
+              </div>
+              <div class="streak-box">
+                <strong id="stat-cigs-avoided">0</strong>
+                <small>Țigări evitate</small>
+              </div>
+              <div class="streak-box">
+                <strong id="stat-money-saved">0 lei</strong>
+                <small>Economisiți</small>
+              </div>
+              <div class="streak-box">
+                <strong id="stat-waves-count">0</strong>
+                <small>Valuri depășite</small>
+              </div>
+            </div>
+
+            <div class="two-btn-row" style="margin-top: 10px;">
+              <button id="btn-start-streak" class="primary-btn" type="button">Pornește contorul de zile</button>
+              <button id="btn-reset-streak" class="ghost-btn" type="button" hidden>Oprește / Reia contorul</button>
+            </div>
+          </div>
+
+          <!-- Panou AVE (Scăpare fără autocritică) -->
+          <div class="card-panel is-warm-border">
+            <div class="ave-head">
+              <div>
+                <h3 class="panel-title">Ai avut o scăpare?</h3>
+                <p class="muted-small">O singură țigară nu șterge tot progresul. (<span id="stat-lapses-count">0</span> scăpări analizate)</p>
+              </div>
+              <button id="btn-open-ave" class="ghost-btn is-warm" type="button">Analizez calm</button>
+            </div>
+
+            <div id="ave-panel" class="ave-panel" hidden>
+              <p class="ave-message">
+                O scăpare este o <strong>informație utilă</strong>, nu o dovadă de slăbiciune.
+                Capcana „totul sau nimic” te împinge să cumperi un pachet întreg. Te poți opri chiar aici.
+              </p>
+              <textarea
+                id="ave-note-input"
+                class="app-textarea"
+                rows="2"
+                placeholder="Ce s-a întâmplat chiar înainte? (opțional)"
+              ></textarea>
+              <div class="two-btn-row">
+                <button id="btn-confirm-ave" class="primary-btn" type="button">Revin pe drum</button>
+                <button id="btn-cancel-ave" class="ghost-btn" type="button">Închide</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">Valorile tale principale (alege până la 4)</h3>
+            <div id="values-picker" class="chips-wrap"></div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">Replici scurte de refuz asertiv</h3>
+            <div id="refusal-scripts-list" class="scripts-list"></div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">Carduri de gând salvate</h3>
+            <div id="saved-thought-cards" class="history-list"></div>
+          </div>
+
+          <div class="card-panel">
+            <h3 class="panel-title">Sprijin profesional online</h3>
+            <p class="muted-small">
+              Dacă simți că ai nevoie de un plan personalizat (anxietate, stres, fumat sau
+              frica de îngrășare), putem lucra împreună online.
+            </p>
+            <div class="action-stack">
+              <button id="btn-copy-summary" class="ghost-btn" type="button">Copiază rezumatul pentru ședință</button>
+              <button id="btn-share-app" class="ghost-btn" type="button">Distribuie aplicația</button>
+              <a
+                class="whatsapp-btn"
+                href="https://wa.me/40723179552?text=Bun%C4%83%20ziua%2C%20folosesc%20aplica%C8%9Bia%20F%C4%83r%C4%83%20%C8%9Aig%C4%83ri%20%C8%99i%20a%C8%99%20dori%20detalii%20despre%20o%20%C8%99edin%C8%9B%C4%83%20online."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Scrie-mi pe WhatsApp · Adrian-Francois Roșu
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Navigare principală">
+        <button class="bottom-nav-btn is-active" type="button" data-view-target="view-home" aria-current="page">
+          <span aria-hidden="true">⌂</span>
+          <small>Acasă</small>
+        </button>
+        <button class="bottom-nav-btn" type="button" data-view-target="view-sos">
+          <span aria-hidden="true">◎</span>
+          <small>SOS</small>
+        </button>
+        <button class="bottom-nav-btn" type="button" data-view-target="view-socratic">
+          <span aria-hidden="true">💬</span>
+          <small>Gânduri</small>
+        </button>
+        <button class="bottom-nav-btn" type="button" data-view-target="view-ada">
+          <span aria-hidden="true">⚖</span>
+          <small>Balanță</small>
+        </button>
+        <button class="bottom-nav-btn" type="button" data-view-target="view-progress">
+          <span aria-hidden="true">🧭</span>
+          <small>Progres</small>
+        </button>
+      </nav>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
