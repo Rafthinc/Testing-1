@@ -2,7 +2,7 @@
  * Service Worker pentru PWA-ul „18:15 — Pofta de Dulce | Visual Novel CBT”.
  */
 
-const CACHE_VERSION = 'cbt-vn-dulce-v1.0.0';
+const CACHE_VERSION = 'cbt-vn-dulce-v1.1.0';
 
 const STATIC_ASSETS = [
   './',
