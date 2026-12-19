@@ -301,6 +301,31 @@ body {
   line-height: 1.35;
 }
 
+.workbook-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(120, 214, 198, 0.45);
+  background: rgba(15, 113, 111, 0.22);
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.workbook-link-card strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--teal-bright);
+}
+
+.workbook-link-card small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
 .privacy-note {
   margin: 4px 0 0;
   text-align: center;

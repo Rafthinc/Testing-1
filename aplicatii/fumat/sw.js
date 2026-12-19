@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pn-fara-tigari-v1.1.0';
+const CACHE_NAME = 'pn-fara-tigari-v1.1.1';
 
 const STATIC_ASSETS = [
   './',
