@@ -79,8 +79,30 @@ export class AppController {
     this.renderChain();
     this.renderProgress();
 
-    this.showView('view-home');
+    this.showView(this.getInitialViewFromUrl());
     this.registerServiceWorker();
+  }
+
+  getInitialViewFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const thoughtParam = params.get('thought');
+    if (thoughtParam && SMOKING_THOUGHTS.some((t) => t.id === thoughtParam)) {
+      this.customThoughtMode = false;
+      this.selectedThoughtId = thoughtParam;
+      this.renderSocraticPicker();
+      this.renderSocraticDetail();
+    }
+
+    const viewMap = {
+      home: 'view-home',
+      sos: 'view-sos',
+      socratic: 'view-socratic',
+      ada: 'view-ada',
+      chain: 'view-chain',
+      progress: 'view-progress',
+    };
+    const requested = (params.get('view') || '').toLowerCase();
+    return viewMap[requested] || 'view-home';
   }
 
   cacheElements() {
