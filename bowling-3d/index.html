@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bowling 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sceneContainer" aria-label="Pistă de bowling 3D"></div>
+
+  <!-- Top Header & Controls -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🎳</span>
+      <h1>Bowling <span>3D</span></h1>
+    </div>
+
+    <div class="top-controls">
+      <select id="opponentSelect" class="pill-select" aria-label="Mod de joc">
+        <option value="solo">Solo</option>
+        <option value="bot-medium">vs Bot (Mediu)</option>
+        <option value="bot-easy">vs Bot (Ușor)</option>
+        <option value="bot-hard">vs Bot (Greu)</option>
+        <option value="pvp">2 Jucători</option>
+      </select>
+
+      <button type="button" id="bumpersBtn" class="pill-btn" title="Bariere laterale (fără rigolă)">
+        Bariere: <strong id="bumpersLabel">NU</strong>
+      </button>
+
+      <button type="button" id="cameraBtn" class="pill-btn" title="Mod cameră">
+        Cam: <strong id="cameraLabel">Dinamică</strong>
+      </button>
+
+      <button type="button" id="soundBtn" class="pill-btn" title="Sunet" aria-label="Activează sau dezactivează sunetul">
+        🔊
+      </button>
+
+      <button type="button" id="newGameBtn" class="btn-gold">Joc nou</button>
+    </div>
+  </header>
+
+  <!-- Floating Status Banner (Strike / Spare / Turn) -->
+  <div class="callout-banner" id="calloutBanner" hidden>STRIKE!</div>
+
+  <!-- Mini Scoreboard (compact 10-frame bowling sheet) -->
+  <section class="scoreboard-wrap" id="scoreboardWrap" aria-label="Tabela de scor">
+    <!-- Rendered dynamically -->
+  </section>
+
+  <!-- Bottom Throw Control Dock -->
+  <footer class="hud-bottom" id="hudBottom">
+    <div class="control-group">
+      <label for="posSlider">Poziție <span id="posVal">0</span></label>
+      <input type="range" id="posSlider" min="-1" max="1" step="0.02" value="0">
+    </div>
+
+    <div class="control-group">
+      <label for="aimSlider">Direcție <span id="aimVal">0°</span></label>
+      <input type="range" id="aimSlider" min="-12" max="12" step="0.2" value="0">
+    </div>
+
+    <div class="control-group">
+      <label for="spinSlider">Efect <span id="spinVal">0</span></label>
+      <input type="range" id="spinSlider" min="-1" max="1" step="0.05" value="0">
+    </div>
+
+    <div class="throw-area">
+      <div class="power-track" aria-hidden="true">
+        <div class="power-fill" id="powerFill"></div>
+        <div class="power-sweet"></div>
+      </div>
+      <button type="button" id="throwBtn" class="btn-throw">
+        ARUNCĂ
+        <small>Ține apăsat sau Space</small>
+      </button>
+    </div>
+  </footer>
+
+  <div class="hint-pill" id="hintPill">
+    Reglează poziția, direcția și efectul (sau tastele <strong>A/D</strong>, <strong>Q/E</strong>) · <strong>Ține Space</strong> / <strong>ARUNCĂ</strong>
+  </div>
+
+  <!-- Fallback message if Three.js fails to load -->
+  <div class="modal-backdrop" id="errorModal" hidden>
+    <div class="modal-card">
+      <div class="modal-badge">⚠️</div>
+      <h2>Nu s-a putut încărca motorul 3D</h2>
+      <p class="modal-subtitle">
+        Verifică conexiunea la internet (jocul încarcă biblioteca Three.js din CDN) și reîncarcă pagina.
+      </p>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div class="modal-backdrop" id="winModal" hidden>
+    <div class="modal-card">
+      <div class="modal-badge">🏆</div>
+      <h2 id="winTitle">Partidă încheiată!</h2>
+      <p id="winSubtitle" class="modal-subtitle">Scor final excelent.</p>
+      <div class="modal-stats" id="winStats"></div>
+      <div class="modal-actions">
+        <button type="button" id="rematchBtn" class="btn-gold">Joacă din nou</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

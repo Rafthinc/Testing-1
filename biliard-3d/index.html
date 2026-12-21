@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Biliard 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sceneContainer" aria-label="Masă de biliard 3D"></div>
+
+  <!-- Top Bar -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-ball" aria-hidden="true">8</span>
+      <h1>Biliard <span>3D</span></h1>
+    </div>
+
+    <div class="top-controls">
+      <select id="modeSelect" class="pill-select" aria-label="Mod de joc">
+        <option value="bot-medium">vs Bot (Mediu)</option>
+        <option value="bot-easy">vs Bot (Ușor)</option>
+        <option value="bot-hard">vs Bot (Greu)</option>
+        <option value="pvp">2 Jucători</option>
+        <option value="practice">Antrenament</option>
+      </select>
+
+      <button type="button" id="camBtn" class="pill-btn" title="Comută camera 3D / De sus">
+        Cam: <strong id="camLabel">3D</strong>
+      </button>
+
+      <button type="button" id="guideBtn" class="pill-btn active" title="Arată sau ascunde linia de țintire">
+        Țintă: <strong id="guideLabel">DA</strong>
+      </button>
+
+      <button type="button" id="soundBtn" class="pill-btn" title="Sunet" aria-label="Activează sau dezactivează sunetul">
+        🔊
+      </button>
+
+      <button type="button" id="newGameBtn" class="btn-gold">Joc nou</button>
+    </div>
+  </header>
+
+  <!-- Players HUD -->
+  <section class="players-bar" id="playersBar" aria-label="Jucători și bile rămase">
+    <!-- Rendered dynamically -->
+  </section>
+
+  <!-- Status Callout -->
+  <div class="callout-banner" id="calloutBanner" hidden></div>
+
+  <!-- Bottom Control Dock -->
+  <footer class="hud-bottom" id="hudBottom">
+    <div class="status-info">
+      <span class="status-badge" id="turnBadge">Rândul tău</span>
+      <span class="status-sub" id="statusSub">Mișcă mouse-ul pentru țintire · Ține apăsat pentru putere</span>
+    </div>
+
+    <div class="power-wrap">
+      <span class="power-label">Putere</span>
+      <div class="power-bar" aria-hidden="true">
+        <div class="power-fill" id="powerFill"></div>
+      </div>
+      <span class="power-pct" id="powerPct">0%</span>
+    </div>
+
+    <button type="button" id="shootBtn" class="btn-shoot">
+      LOVEȘTE
+      <small>Ține apăsat / Space</small>
+    </button>
+  </footer>
+
+  <!-- CDN Fallback -->
+  <div class="modal-backdrop" id="errorModal" hidden>
+    <div class="modal-card">
+      <div class="modal-badge">⚠️</div>
+      <h2>Nu s-a putut încărca motorul 3D</h2>
+      <p class="modal-subtitle">
+        Verifică conexiunea la internet (jocul încarcă biblioteca Three.js din CDN) și reîncarcă pagina.
+      </p>
+    </div>
+  </div>
+
+  <!-- Win Modal -->
+  <div class="modal-backdrop" id="winModal" hidden>
+    <div class="modal-card">
+      <div class="modal-badge">🏆</div>
+      <h2 id="winTitle">Victorie!</h2>
+      <p id="winSubtitle" class="modal-subtitle">Partidă excelentă.</p>
+      <div class="modal-stats" id="winStats"></div>
+      <div class="modal-actions">
+        <button type="button" id="rematchBtn" class="btn-gold">Joacă din nou</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
