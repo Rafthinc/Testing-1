@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Darts 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Darts <span>2D</span></h1>
+      </div>
+
+      <div class="controls-bar">
+        <div class="segmented" role="group" aria-label="Mod de joc">
+          <button type="button" class="seg-btn active" data-mode="501">501</button>
+          <button type="button" class="seg-btn" data-mode="301">301</button>
+          <button type="button" class="seg-btn" data-mode="practice">Antrenament</button>
+        </div>
+
+        <select id="opponentSelect" class="select-pill" aria-label="Adversar">
+          <option value="bot-medium">vs Bot (Mediu)</option>
+          <option value="bot-easy">vs Bot (Ușor)</option>
+          <option value="bot-hard">vs Bot (Greu)</option>
+          <option value="pvp">2 Jucători</option>
+          <option value="solo">Solo</option>
+        </select>
+
+        <button type="button" id="doubleOutBtn" class="icon-pill active" title="Închidere obligatorie cu Dublă (Double Out)">
+          Double Out: <strong id="doubleOutLabel">DA</strong>
+        </button>
+
+        <button type="button" id="soundBtn" class="icon-pill" title="Sunet" aria-label="Activează sau dezactivează sunetul">
+          🔊
+        </button>
+
+        <button type="button" id="newGameBtn" class="btn-primary">Joc nou</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-stage">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="dartboardCanvas"></canvas>
+          <div class="hint-banner" id="hintBanner">
+            Mișcă cursorul pentru țintire · <strong>Ține apăsat</strong> pentru putere · <strong>Eliberează</strong> ca să arunci
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="players-grid" id="playersGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="panel round-panel">
+          <div class="panel-header">
+            <span>Runda curentă</span>
+            <span class="round-total" id="roundTotal">0</span>
+          </div>
+          <div class="dart-slots" id="dartSlots">
+            <div class="dart-slot" data-slot="0">—</div>
+            <div class="dart-slot" data-slot="1">—</div>
+            <div class="dart-slot" data-slot="2">—</div>
+          </div>
+          <div class="checkout-hint" id="checkoutHint" hidden></div>
+        </div>
+
+        <div class="panel stats-panel" id="statsPanel">
+          <div class="panel-header">
+            <span>Statistici rapide</span>
+            <span class="muted" id="turnBadge">Rândul tău</span>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <span class="label">Media / 3 săgeți</span>
+              <strong id="statAvg">0.0</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Cea mai bună rundă</span>
+              <strong id="statBest">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Săgeți aruncate</span>
+              <strong id="statDarts">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="label">Duble / Triple</span>
+              <strong id="statDT">0 / 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel history-panel">
+          <div class="panel-header">
+            <span>Istoric aruncări</span>
+            <span class="muted" id="roundCounter">Runda 1</span>
+          </div>
+          <ul class="history-list" id="historyList">
+            <li class="history-empty">Aruncă prima săgeată!</li>
+          </ul>
+        </div>
+
+        <div class="panel power-help">
+          <div class="panel-header">
+            <span>Sfaturi rapide</span>
+          </div>
+          <p class="help-text">
+            • <strong>Zona verde</strong> pe indicatorul de putere = aruncare perfectă.<br>
+            • Eliberare prea devreme → săgeata cade <em>mai jos</em>; prea târziu → merge <em>mai sus</em>.<br>
+            • Click scurt aruncă imediat cu o precizie echilibrată.<br>
+            • <strong>T20</strong> = 60 pct · <strong>Bull</strong> = 50 pct · <strong>Outer Bull</strong> = 25 pct.
+          </p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="winModal" hidden>
+    <div class="modal-card">
+      <div class="modal-badge">🏆</div>
+      <h2 id="winTitle">Ai câștigat!</h2>
+      <p id="winSubtitle" class="modal-subtitle">Partidă excelentă.</p>
+      <div class="modal-stats" id="winStats"></div>
+      <div class="modal-actions">
+        <button type="button" id="rematchBtn" class="btn-primary">Joacă din nou</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
