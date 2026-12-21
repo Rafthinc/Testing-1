@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#13404e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Block Puzzle" />
+  <meta
+    name="description"
+    content="Block Puzzle 8×8 gratuit — pauză vizuală de 3 minute (tehnica Amână și Distrage) ca să treacă valul poftei de dulce, de mâncat seara sau de fumat."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/block-puzzle/" />
+  <title>Block Puzzle — Pauză Anti-Poftă | psihoterapie-nutritie.ro</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <main class="game-shell" aria-label="Block Puzzle">
+    <!-- Top bar -->
+    <header class="top-bar">
+      <a class="pill-btn" href="../#jocuri" title="Înapoi la pagina principală">← Acasă</a>
+      <div class="top-actions">
+        <button id="timerToggleBtn" class="pill-btn is-timer" type="button" title="Cronometru 3 minute anti-poftă">
+          ⏱ <span id="timerLabel">03:00</span>
+        </button>
+        <button id="soundBtn" class="pill-btn" type="button" aria-label="Sunet">🔊</button>
+        <button id="installBtn" class="pill-btn" type="button" title="Instalează jocul">⬇</button>
+        <button id="newGameBtn" class="pill-btn is-accent" type="button" title="Joc nou">↺</button>
+      </div>
+    </header>
+
+    <!-- Title & Scores -->
+    <section class="score-bar" aria-label="Scor și record">
+      <div class="score-card">
+        <small>SCOR</small>
+        <strong id="scoreVal">0</strong>
+      </div>
+      <div class="game-title-wrap">
+        <h1>Block <span>Puzzle</span></h1>
+        <p id="comboHint">Trage o piesă pe tablă</p>
+      </div>
+      <div class="score-card is-best">
+        <small>RECORD</small>
+        <strong id="bestVal">0</strong>
+      </div>
+    </section>
+
+    <!-- 3-minute calm notice -->
+    <div id="timerDoneBanner" class="timer-banner" hidden>
+      <span>✨ <strong>3 minute au trecut!</strong> Cum este pofta acum față de început?</span>
+      <button id="closeTimerBanner" type="button" aria-label="Închide">×</button>
+    </div>
+
+    <!-- Board -->
+    <section class="board-stage">
+      <div id="board" class="board" role="grid" aria-label="Tabla de joc 8 pe 8"></div>
+      <div id="floatLayer" class="float-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- Pieces tray -->
+    <section id="tray" class="tray" aria-label="Piese disponibile"></section>
+
+    <p class="tiny-hint">
+      Completează rânduri sau coloane întregi · <strong>Fără limită de timp</strong> · Trage sau atinge piesa apoi tabla
+    </p>
+  </main>
+
+  <!-- Floating drag piece -->
+  <div id="dragGhost" class="drag-ghost" hidden aria-hidden="true"></div>
+
+  <!-- Game Over Modal -->
+  <div id="gameOverModal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-badge">🧩</div>
+      <h2>Partidă încheiată!</h2>
+      <p id="overSubtitle" class="modal-subtitle">Nu mai încape nicio piesă pe tablă.</p>
+      <div class="modal-stats">
+        <div class="m-stat"><small>Scor</small><strong id="overScore">0</strong></div>
+        <div class="m-stat"><small>Record</small><strong id="overBest">0</strong></div>
+        <div class="m-stat"><small>Linii</small><strong id="overLines">0</strong></div>
+        <div class="m-stat"><small>Combo max</small><strong id="overCombo">×1</strong></div>
+      </div>
+      <button id="rematchBtn" class="btn-primary" type="button">Joacă din nou</button>
+
+      <div class="clinic-note">
+        <small>Joc oferit gratuit de <strong>Adrian-Francois Roșu</strong> · Psihoterapie &amp; Nutriție online</small>
+        <p>După această pauză vizuală de câteva minute, poți testa și aplicațiile gratuite pentru pofta de dulce, fumat sau anxietate.</p>
+        <a href="../#aplicatii">Descoperă aplicațiile gratuite →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
