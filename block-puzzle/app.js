@@ -267,11 +267,15 @@
 
       const mini = document.createElement('div');
       mini.className = 'mini-piece';
-      mini.style.gridTemplateColumns = `repeat(${piece.shape[0].length}, 17px)`;
+      const maxDim = Math.max(piece.shape.length, piece.shape[0].length);
+      const cellPx = maxDim >= 5 ? 12 : maxDim === 4 ? 13 : 15;
+      mini.style.gridTemplateColumns = `repeat(${piece.shape[0].length}, ${cellPx}px)`;
       for (let r = 0; r < piece.shape.length; r++) {
         for (let c = 0; c < piece.shape[r].length; c++) {
           const box = document.createElement('div');
           box.className = 'mini-cell';
+          box.style.width = `${cellPx}px`;
+          box.style.height = `${cellPx}px`;
           if (piece.shape[r][c]) {
             box.classList.add('on');
             box.style.backgroundColor = piece.color;

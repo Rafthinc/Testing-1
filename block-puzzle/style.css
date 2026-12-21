@@ -49,6 +49,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .top-actions {
@@ -93,6 +94,7 @@ body {
   grid-template-columns: 86px 1fr 86px;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .score-card {
@@ -147,11 +149,17 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 12px;
+  padding: 7px 12px;
   border-radius: 12px;
   background: rgba(90, 209, 159, 0.16);
   border: 1px solid rgba(90, 209, 159, 0.5);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.timer-banner[hidden] {
+  display: none !important;
 }
 
 .timer-banner button {
@@ -166,15 +174,20 @@ body {
 .board-stage {
   position: relative;
   width: 100%;
-  flex: 1;
+  flex: 1 1 0;
   min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 2px 0;
 }
 
 .board {
-  width: min(100%, 420px, 53dvh);
+  height: 100%;
+  width: auto;
+  max-width: min(100%, 420px);
+  max-height: 420px;
   aspect-ratio: 1 / 1;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
@@ -249,11 +262,12 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  min-height: 112px;
-  padding: 10px;
+  min-height: 98px;
+  padding: 8px;
   border-radius: 18px;
   background: rgba(11, 35, 44, 0.88);
   border: 1px solid rgba(120, 214, 198, 0.2);
+  flex-shrink: 0;
 }
 
 .tray-slot {
@@ -282,13 +296,13 @@ body {
 
 .mini-piece {
   display: grid;
-  gap: 3px;
+  gap: 2.5px;
 }
 
 .mini-cell {
-  width: 17px;
-  height: 17px;
-  border-radius: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 3.5px;
 }
 
 .mini-cell.on {
@@ -320,8 +334,9 @@ body {
 .tiny-hint {
   margin: 0;
   text-align: center;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--muted);
+  flex-shrink: 0;
 }
 
 /* Modal */
@@ -428,6 +443,10 @@ body {
   color: var(--teal);
   font-weight: 700;
   text-decoration: none;
+}
+
+.toast[hidden] {
+  display: none !important;
 }
 
 .toast {
