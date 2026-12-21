@@ -11,12 +11,18 @@
 
   <!-- Top Header & Controls -->
   <header class="hud-top">
-    <div class="brand">
-      <span class="brand-icon" aria-hidden="true">🎳</span>
-      <h1>Bowling <span>3D</span></h1>
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🎳</span>
+        <h1>Bowling <span>3D</span></h1>
+      </div>
+
+      <button type="button" id="settingsBtn" class="pill-btn settings-btn" aria-expanded="false" aria-controls="topControls" title="Setări joc">
+        ⚙ <span>Setări</span>
+      </button>
     </div>
 
-    <div class="top-controls">
+    <div class="top-controls" id="topControls">
       <select id="opponentSelect" class="pill-select" aria-label="Mod de joc">
         <option value="solo">Solo</option>
         <option value="bot-medium">vs Bot (Mediu)</option>

@@ -10,6 +10,8 @@
   // DOM refs
   const container = document.getElementById('sceneContainer');
   const opponentSelect = document.getElementById('opponentSelect');
+  const settingsBtn = document.getElementById('settingsBtn');
+  const topControls = document.getElementById('topControls');
   const bumpersBtn = document.getElementById('bumpersBtn');
   const bumpersLabel = document.getElementById('bumpersLabel');
   const cameraBtn = document.getElementById('cameraBtn');
@@ -1305,6 +1307,20 @@
   });
 
   // Top bar buttons
+  function setSettingsOpen(open) {
+    topControls.classList.toggle('collapsed', !open);
+    settingsBtn.classList.toggle('open', open);
+    settingsBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  settingsBtn.addEventListener('click', () => {
+    const isCollapsed = topControls.classList.contains('collapsed');
+    setSettingsOpen(isCollapsed);
+  });
+
+  // Start collapsed on narrow/mobile screens so menus never overlap scoreboard
+  setSettingsOpen(window.innerWidth > 780);
+
   opponentSelect.addEventListener('change', () => {
     state.opponent = opponentSelect.value;
     newGame();
