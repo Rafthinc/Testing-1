@@ -1156,3 +1156,28 @@ body {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* Quick Delay & Distract game links inside SOS */
+.sos-games-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.sos-games-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.sos-games-links a {
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal-bright);
+  background: rgba(15, 113, 111, 0.25);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 6px;
+}
