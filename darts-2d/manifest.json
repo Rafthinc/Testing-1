@@ -1,0 +1,17 @@
+{
+  "name": "Darts 2D — psihoterapie-nutritie.ro",
+  "short_name": "Darts 2D",
+  "description": "Joc gratuit de Darts 2D (501, 301, antrenament) în browser, oferit de Adrian-Francois Roșu.",
+  "lang": "ro",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2e0e0e",
+  "theme_color": "#8a2424",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

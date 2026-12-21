@@ -637,3 +637,48 @@ input[type="range"]::-moz-range-thumb {
     font-size: 0.88rem;
   }
 }
+
+/* PWA menu links & subtle clinic note */
+.pwa-home-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pwa-install-btn.is-ready {
+  border-color: rgba(120, 214, 198, 0.75);
+  color: #78d6c6;
+}
+
+.clinic-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+}
+
+.clinic-note small {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.76rem;
+}
+
+.clinic-note p {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  opacity: 0.85;
+}
+
+.clinic-note a {
+  color: #78d6c6;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.clinic-note a:hover {
+  text-decoration: underline;
+}

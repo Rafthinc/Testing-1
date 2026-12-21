@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Biliard 3D</title>
+  <title>Biliard 3D — psihoterapie-nutritie.ro</title>
+  <meta name="theme-color" content="#0c4e3a">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <div id="sceneContainer" aria-label="Masă de biliard 3D"></div>
@@ -46,6 +54,14 @@
       <button type="button" id="soundBtn" class="pill-btn" title="Sunet" aria-label="Activează sau dezactivează sunetul">
         🔊
       </button>
+
+      <button type="button" id="installGameBtn" class="pill-btn pwa-install-btn" title="Instalează jocul pe telefon sau desktop">
+        ⬇ Instalează
+      </button>
+
+      <a href="../#jocuri" class="pill-btn pwa-home-link" title="Înapoi la pagina principală">
+        ← Acasă
+      </a>
 
       <button type="button" id="newGameBtn" class="btn-gold">Joc nou</button>
     </div>
@@ -107,10 +123,16 @@
       <div class="modal-actions">
         <button type="button" id="rematchBtn" class="btn-gold">Joacă din nou</button>
       </div>
+      <div class="clinic-note">
+        <small>Joc oferit gratuit de <strong>Adrian-Francois Roșu</strong> · Psihoterapie &amp; Nutriție online</small>
+        <p>După o pauză de relaxare, poți testa și aplicațiile gratuite pentru stres, anxietate, pofta de dulce sau fumat.</p>
+        <a href="../#aplicatii">Descoperă aplicațiile gratuite →</a>
+      </div>
     </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="app.js"></script>
+  <script src="pwa-ui.js" defer></script>
 </body>
 </html>
