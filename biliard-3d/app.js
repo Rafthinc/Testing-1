@@ -10,6 +10,8 @@
   // DOM refs
   const container = document.getElementById('sceneContainer');
   const modeSelect = document.getElementById('modeSelect');
+  const settingsBtn = document.getElementById('settingsBtn');
+  const topControls = document.getElementById('topControls');
   const camBtn = document.getElementById('camBtn');
   const camLabel = document.getElementById('camLabel');
   const orbitModeBtn = document.getElementById('orbitModeBtn');
@@ -671,16 +673,12 @@
       statusSub.textContent = 'Așteaptă oprirea bilelor';
     } else {
       turnBadge.textContent = `Rândul: ${p.name}`;
-      if (state.camMode === '3d') {
-        statusSub.textContent = state.touchOrbitMode
-          ? 'Trage pe ecran pentru a roti masa · Apasă „Gest” pentru țintire'
-          : 'Țintește pe masă · 2 degete / ⟲ ⟳ pentru rotire · Ține LOVEȘTE / Space';
-      } else {
-        statusSub.textContent = 'Țintește pe masă · Ține LOVEȘTE / Space pentru putere';
-      }
+      statusSub.textContent = state.touchOrbitMode
+        ? 'Trage pe ecran pentru a roti masa · Apasă „Gest” pentru țintire'
+        : 'Țintește pe masă · 2 degete / ⟲ ⟳ pentru rotire · Ține LOVEȘTE / Space';
     }
-    orbitBtns.hidden = state.camMode !== '3d';
-    orbitModeBtn.hidden = state.camMode !== '3d';
+    orbitBtns.hidden = false;
+    orbitModeBtn.hidden = false;
   }
 
   function updatePowerUI(pwr) {
@@ -1189,8 +1187,8 @@
       if (state.activeTouches.has(e.pointerId)) {
         state.activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       }
-      // Two-finger drag always orbits the table smoothly in 3D mode
-      if (state.activeTouches.size >= 2 && state.camMode === '3d') {
+      // Two-finger drag always orbits the table smoothly in both 3D and 2D modes
+      if (state.activeTouches.size >= 2) {
         const pts = Array.from(state.activeTouches.values());
         const midX = (pts[0].x + pts[1].x) / 2;
         if (state.lastTwoTouchX !== null) {
@@ -1199,8 +1197,8 @@
         state.lastTwoTouchX = midX;
         return;
       }
-      // Single-finger drag in "Rotește" mode orbits the table
-      if (state.touchOrbitMode && state.camMode === '3d') {
+      // Single-finger drag in "Rotește" mode orbits the table in both 3D and 2D modes
+      if (state.touchOrbitMode) {
         const dx = e.clientX - state.lastOrbitX;
         state.lastOrbitX = e.clientX;
         state.orbitYaw -= dx * 0.01;
@@ -1240,7 +1238,7 @@
         return;
       }
       state.lastOrbitX = e.clientX;
-      if (state.touchOrbitMode && state.camMode === '3d') {
+      if (state.touchOrbitMode) {
         return;
       }
       sfx.ensure();
@@ -1366,9 +1364,27 @@
     newGame();
   });
 
+  function setSettingsOpen(open) {
+    topControls.classList.toggle('collapsed', !open);
+    settingsBtn.classList.toggle('open', open);
+    settingsBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  settingsBtn.addEventListener('click', () => {
+    const isCollapsed = topControls.classList.contains('collapsed');
+    setSettingsOpen(isCollapsed);
+  });
+
+  // Start collapsed on narrow/mobile screens so menus never overlap players bar
+  setSettingsOpen(window.innerWidth > 780);
+
   camBtn.addEventListener('click', () => {
     state.camMode = state.camMode === '3d' ? 'top' : '3d';
     camLabel.textContent = state.camMode === '3d' ? '3D' : 'De sus';
+    // On portrait phones, align the full table vertically when entering 2D view
+    if (state.camMode === 'top' && window.innerWidth < window.innerHeight && Math.abs(state.orbitYaw) < 0.25) {
+      state.orbitYaw = Math.PI / 2;
+    }
     updateHudStatus();
   });
 
@@ -1419,19 +1435,36 @@
 
   // Camera update
   const camTargetPos = new THREE.Vector3();
+  const camTargetUp = new THREE.Vector3(0, 1, 0);
   const camLookAt = new THREE.Vector3(0, 0, 0);
 
   function updateCamera(dt) {
+    const yaw = state.orbitYaw;
     if (state.camMode === 'top') {
-      camTargetPos.set(0, 4.45, 0.01);
+      // Rotate overhead 2D view smoothly around vertical axis & fit whole table
+      const c = Math.abs(Math.cos(yaw));
+      const s = Math.abs(Math.sin(yaw));
+      const fullL = TABLE.length + TABLE.railThick * 2 + 0.35;
+      const fullW = TABLE.width + TABLE.railThick * 2 + 0.35;
+      const spanX = c * fullL + s * fullW;
+      const spanY = s * fullL + c * fullW;
+      const fovRad = THREE.MathUtils.degToRad(camera.fov);
+      const distV = (spanY / 2) / Math.tan(fovRad / 2);
+      const distH = (spanX / 2) / (Math.tan(fovRad / 2) * camera.aspect);
+      const height = Math.max(4.1, distV * 1.16, distH * 1.08);
+
+      camTargetPos.set(0, height, 0.001);
+      camTargetUp.set(-Math.sin(yaw), 0, -Math.cos(yaw));
       camLookAt.set(0, 0, 0);
     } else {
-      const yaw = state.orbitYaw;
-      const dist = 3.25;
+      const dist = window.innerWidth < 780 ? 3.85 : 3.25;
       camTargetPos.set(Math.sin(yaw) * dist, 2.45, Math.cos(yaw) * dist);
+      camTargetUp.set(0, 1, 0);
       camLookAt.set(0, 0.05, 0);
     }
-    camera.position.lerp(camTargetPos, 1 - Math.exp(-dt * 5.2));
+    const alpha = 1 - Math.exp(-dt * 5.8);
+    camera.position.lerp(camTargetPos, alpha);
+    camera.up.lerp(camTargetUp, alpha).normalize();
     camera.lookAt(camLookAt);
   }
 
@@ -1442,7 +1475,7 @@
     const dt = Math.min(0.04, (now - lastTime) / 1000);
     lastTime = now;
 
-    if (state.orbitHoldDir !== 0 && state.camMode === '3d') {
+    if (state.orbitHoldDir !== 0) {
       state.orbitYaw += state.orbitHoldDir * 1.6 * dt;
     }
 
