@@ -297,6 +297,45 @@ body {
   }
 }
 
+/* Quick Orbit Buttons */
+.orbit-btns {
+  position: fixed;
+  right: 16px;
+  bottom: 98px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.orbit-btns[hidden] {
+  display: none;
+}
+
+.orbit-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(12, 20, 16, 0.84);
+  border: 1px solid rgba(230, 180, 76, 0.45);
+  color: var(--gold);
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s, background 0.15s;
+  touch-action: none;
+}
+
+.orbit-btn:active,
+.orbit-btn.held {
+  background: rgba(230, 180, 76, 0.24);
+  transform: scale(0.92);
+}
+
 /* Bottom Dock */
 .hud-bottom {
   position: fixed;
@@ -508,6 +547,11 @@ body {
   .hud-bottom {
     grid-template-columns: 1fr auto;
     gap: 10px;
+  }
+
+  .orbit-btns {
+    right: 12px;
+    bottom: 132px;
   }
 
   .status-info {

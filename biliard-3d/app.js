@@ -12,6 +12,11 @@
   const modeSelect = document.getElementById('modeSelect');
   const camBtn = document.getElementById('camBtn');
   const camLabel = document.getElementById('camLabel');
+  const orbitModeBtn = document.getElementById('orbitModeBtn');
+  const orbitModeLabel = document.getElementById('orbitModeLabel');
+  const orbitBtns = document.getElementById('orbitBtns');
+  const orbitLeftBtn = document.getElementById('orbitLeftBtn');
+  const orbitRightBtn = document.getElementById('orbitRightBtn');
   const guideBtn = document.getElementById('guideBtn');
   const guideLabel = document.getElementById('guideLabel');
   const soundBtn = document.getElementById('soundBtn');
@@ -535,6 +540,10 @@
     botTimer: null,
     isOrbiting: false,
     lastOrbitX: 0,
+    touchOrbitMode: false,
+    orbitHoldDir: 0, // -1 left, +1 right, 0 none
+    activeTouches: new Map(),
+    lastTwoTouchX: null,
     raycaster: new THREE.Raycaster(),
     feltPlane: new THREE.Plane(new THREE.Vector3(0, 1, 0), -TABLE.ballR),
     intersectPt: new THREE.Vector3(),
@@ -662,10 +671,16 @@
       statusSub.textContent = 'Așteaptă oprirea bilelor';
     } else {
       turnBadge.textContent = `Rândul: ${p.name}`;
-      statusSub.textContent = state.camMode === '3d'
-        ? 'Mișcă mouse-ul ca să țintești · Click dreapta: rotește camera · Ține Space / LOVEȘTE'
-        : 'Mișcă mouse-ul ca să țintești · Ține Space / LOVEȘTE pentru putere';
+      if (state.camMode === '3d') {
+        statusSub.textContent = state.touchOrbitMode
+          ? 'Trage pe ecran pentru a roti masa · Apasă „Gest” pentru țintire'
+          : 'Țintește pe masă · 2 degete / ⟲ ⟳ pentru rotire · Ține LOVEȘTE / Space';
+      } else {
+        statusSub.textContent = 'Țintește pe masă · Ține LOVEȘTE / Space pentru putere';
+      }
     }
+    orbitBtns.hidden = state.camMode !== '3d';
+    orbitModeBtn.hidden = state.camMode !== '3d';
   }
 
   function updatePowerUI(pwr) {
@@ -1161,7 +1176,38 @@
 
   renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 
+  function cancelCharge() {
+    if (!state.charging) return;
+    state.charging = false;
+    shootBtn.classList.remove('charging');
+    state.power = 0;
+    updatePowerUI(0);
+  }
+
   renderer.domElement.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') {
+      if (state.activeTouches.has(e.pointerId)) {
+        state.activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      // Two-finger drag always orbits the table smoothly in 3D mode
+      if (state.activeTouches.size >= 2 && state.camMode === '3d') {
+        const pts = Array.from(state.activeTouches.values());
+        const midX = (pts[0].x + pts[1].x) / 2;
+        if (state.lastTwoTouchX !== null) {
+          state.orbitYaw -= (midX - state.lastTwoTouchX) * 0.01;
+        }
+        state.lastTwoTouchX = midX;
+        return;
+      }
+      // Single-finger drag in "Rotește" mode orbits the table
+      if (state.touchOrbitMode && state.camMode === '3d') {
+        const dx = e.clientX - state.lastOrbitX;
+        state.lastOrbitX = e.clientX;
+        state.orbitYaw -= dx * 0.01;
+        return;
+      }
+    }
+
     if (state.isOrbiting) {
       const dx = e.clientX - state.lastOrbitX;
       state.lastOrbitX = e.clientX;
@@ -1185,6 +1231,45 @@
   });
 
   renderer.domElement.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') {
+      state.activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (state.activeTouches.size >= 2) {
+        cancelCharge();
+        const pts = Array.from(state.activeTouches.values());
+        state.lastTwoTouchX = (pts[0].x + pts[1].x) / 2;
+        return;
+      }
+      state.lastOrbitX = e.clientX;
+      if (state.touchOrbitMode && state.camMode === '3d') {
+        return;
+      }
+      sfx.ensure();
+      if (state.phase === 'placeCue' && !currentPlayer()?.isBot) {
+        const pt = pointerToFelt(e);
+        if (pt) {
+          const cue = balls[0];
+          cue.x = Math.max(-TABLE.halfL + TABLE.ballR + 0.05, Math.min(TABLE.halfL - TABLE.ballR - 0.05, pt.x));
+          cue.z = Math.max(-TABLE.halfW + TABLE.ballR + 0.05, Math.min(TABLE.halfW - TABLE.ballR - 0.05, pt.z));
+          cue.mesh.position.set(cue.x, TABLE.ballR, cue.z);
+          const overlaps = balls.some((b) => b.num !== 0 && !b.potted && Math.hypot(b.x - cue.x, b.z - cue.z) < TABLE.ballR * 2.05);
+          if (!overlaps) {
+            state.phase = 'aim';
+            updateHudStatus();
+          }
+        }
+        return;
+      }
+      // On touch, single finger aims cleanly instead of firing accidentally
+      if (state.phase === 'aim' && !currentPlayer()?.isBot) {
+        const pt = pointerToFelt(e);
+        if (pt) {
+          const cue = balls[0];
+          state.aimAngle = Math.atan2(pt.z - cue.z, pt.x - cue.x);
+        }
+      }
+      return;
+    }
+
     if (e.button === 2) {
       state.isOrbiting = true;
       state.lastOrbitX = e.clientX;
@@ -1209,13 +1294,25 @@
     }
   });
 
+  function clearTouchPointer(e) {
+    if (e.pointerType === 'touch') {
+      state.activeTouches.delete(e.pointerId);
+      if (state.activeTouches.size < 2) {
+        state.lastTwoTouchX = null;
+      }
+    }
+  }
+
   window.addEventListener('pointerup', (e) => {
+    clearTouchPointer(e);
     if (e.button === 2) {
       state.isOrbiting = false;
       return;
     }
     releaseCharge();
   });
+
+  window.addEventListener('pointercancel', clearTouchPointer);
 
   function beginCharge() {
     if (state.phase !== 'aim' || currentPlayer()?.isBot || state.charging) return;
@@ -1275,6 +1372,31 @@
     updateHudStatus();
   });
 
+  orbitModeBtn.addEventListener('click', () => {
+    state.touchOrbitMode = !state.touchOrbitMode;
+    orbitModeBtn.classList.toggle('active', state.touchOrbitMode);
+    orbitModeLabel.textContent = state.touchOrbitMode ? 'Rotește' : 'Țintește';
+    updateHudStatus();
+  });
+
+  function bindOrbitHold(btn, dir) {
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      state.orbitHoldDir = dir;
+      btn.classList.add('held');
+    });
+    const stop = () => {
+      if (state.orbitHoldDir === dir) state.orbitHoldDir = 0;
+      btn.classList.remove('held');
+    };
+    btn.addEventListener('pointerup', stop);
+    btn.addEventListener('pointerleave', stop);
+    btn.addEventListener('pointercancel', stop);
+  }
+  bindOrbitHold(orbitLeftBtn, 1);
+  bindOrbitHold(orbitRightBtn, -1);
+
   guideBtn.addEventListener('click', () => {
     state.showGuide = !state.showGuide;
     guideBtn.classList.toggle('active', state.showGuide);
@@ -1319,6 +1441,10 @@
     requestAnimationFrame(animate);
     const dt = Math.min(0.04, (now - lastTime) / 1000);
     lastTime = now;
+
+    if (state.orbitHoldDir !== 0 && state.camMode === '3d') {
+      state.orbitYaw += state.orbitHoldDir * 1.6 * dt;
+    }
 
     if (state.charging) {
       state.power += state.powerDir * 1.15 * dt;

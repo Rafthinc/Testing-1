@@ -29,6 +29,10 @@
         Cam: <strong id="camLabel">3D</strong>
       </button>
 
+      <button type="button" id="orbitModeBtn" class="pill-btn" title="Atingere: țintire sau rotire masă">
+        Gest: <strong id="orbitModeLabel">Țintește</strong>
+      </button>
+
       <button type="button" id="guideBtn" class="pill-btn active" title="Arată sau ascunde linia de țintire">
         Țintă: <strong id="guideLabel">DA</strong>
       </button>
@@ -48,6 +52,12 @@
 
   <!-- Status Callout -->
   <div class="callout-banner" id="calloutBanner" hidden></div>
+
+  <!-- Quick Orbit Buttons (for easy 3D rotation on phones) -->
+  <div class="orbit-btns" id="orbitBtns" aria-label="Rotește masa">
+    <button type="button" id="orbitLeftBtn" class="orbit-btn" title="Rotește stânga" aria-label="Rotește masa la stânga">⟲</button>
+    <button type="button" id="orbitRightBtn" class="orbit-btn" title="Rotește dreapta" aria-label="Rotește masa la dreapta">⟳</button>
+  </div>
 
   <!-- Bottom Control Dock -->
   <footer class="hud-bottom" id="hudBottom">

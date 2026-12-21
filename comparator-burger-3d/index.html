@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hamburger vs. Bol Sănătos 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sceneContainer" aria-label="Comparație 3D între hamburger și bol sănătos"></div>
+
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🍔</span>
+      <h1>Comparator <span>3D</span></h1>
+    </div>
+
+    <div class="top-controls">
+      <div class="segmented" role="group" aria-label="Ce să afișeze">
+        <button type="button" class="seg-btn active" data-view="both">Ambele</button>
+        <button type="button" class="seg-btn" data-view="burger">Hamburger</button>
+        <button type="button" class="seg-btn" data-view="healthy">Bol sănătos</button>
+      </div>
+
+      <button type="button" id="explodeBtn" class="pill-btn" title="Descompune straturile în aer">
+        Straturi: <strong id="explodeLabel">Strânse</strong>
+      </button>
+
+      <button type="button" id="rotateBtn" class="pill-btn active" title="Pornește / oprește rotația automată">
+        Rotație: <strong id="rotateLabel">DA</strong>
+      </button>
+    </div>
+  </header>
+
+  <section class="cards-bottom">
+    <article class="food-card burger-card" id="burgerCard">
+      <div class="card-head">
+        <h2>Hamburger Clasic</h2>
+        <span class="kcal-badge warm">~580 kcal</span>
+      </div>
+      <p class="card-sub">Chiflă albă, vită, cheddar topit, sos mayo, salată, roșie, ceapă</p>
+      <div class="macros">
+        <div><span>Proteine</span><strong>28g</strong></div>
+        <div><span>Grăsimi</span><strong>32g</strong></div>
+        <div><span>Carbo</span><strong>42g</strong></div>
+        <div><span>Fibre</span><strong>2g</strong></div>
+      </div>
+    </article>
+
+    <article class="food-card healthy-card" id="healthyCard">
+      <div class="card-head">
+        <h2>Bol Proteic Sănătos</h2>
+        <span class="kcal-badge green">~390 kcal</span>
+      </div>
+      <p class="card-sub">Pui la grătar, quinoa, avocado, ou fiert, roșii cherry, castravete, salată</p>
+      <div class="macros">
+        <div><span>Proteine</span><strong>36g</strong></div>
+        <div><span>Grăsimi</span><strong>14g</strong></div>
+        <div><span>Carbo</span><strong>32g</strong></div>
+        <div><span>Fibre</span><strong>8g</strong></div>
+      </div>
+    </article>
+  </section>
+
+  <div class="drag-hint">Trage stânga/dreapta pentru a roti manual · <strong>Straturi</strong> pentru vedere explodată</div>
+
+  <div class="modal-backdrop" id="errorModal" hidden>
+    <div class="modal-card">
+      <h2>Nu s-a putut încărca motorul 3D</h2>
+      <p>Verifică conexiunea la internet (Three.js se încarcă din CDN) și reîncarcă pagina.</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
