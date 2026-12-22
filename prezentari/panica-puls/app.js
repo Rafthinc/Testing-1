@@ -402,6 +402,11 @@
     });
   }
 
+  // Panoul de filmare este ascuns pentru utilizatori; apare doar cu ?filmare=1 (sau tasta H)
+  if (new URLSearchParams(window.location.search).get('filmare') === '1') {
+    el.controlsPanel.hidden = false;
+  }
+
   buildQuiz();
   updateFearDelta();
   renderSlide();
