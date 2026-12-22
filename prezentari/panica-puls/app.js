@@ -32,6 +32,11 @@
   let pointerOn = false;
   let deferredInstall = null;
 
+  // Ambient music (lazy-loaded on click, loop, fade-in/out)
+  let musicAudio = null;
+  let musicOn = false;
+  let fadeTimerId = null;
+
   // Breathing state
   let breathRunning = false;
   let breathTimerId = null;
@@ -49,6 +54,9 @@
     stage: document.getElementById('stage'),
     spotlight: document.getElementById('spotlight'),
     dots: document.getElementById('progressDots'),
+    musicToggleBtn: document.getElementById('musicToggleBtn'),
+    musicPillIcon: document.getElementById('musicPillIcon'),
+    musicPillLabel: document.getElementById('musicPillLabel'),
     fearBeforeRange: document.getElementById('fearBeforeRange'),
     fearBeforeVal: document.getElementById('fearBeforeVal'),
     fearAfterRange: document.getElementById('fearAfterRange'),
@@ -88,6 +96,60 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.toast.hidden = true; }, 3400);
   }
+
+  function fadeVolume(audio, target, onDone) {
+    if (fadeTimerId) clearInterval(fadeTimerId);
+    const step = 0.04;
+    fadeTimerId = setInterval(() => {
+      const diff = target - audio.volume;
+      if (Math.abs(diff) <= step) {
+        audio.volume = target;
+        clearInterval(fadeTimerId);
+        fadeTimerId = null;
+        if (onDone) onDone();
+        return;
+      }
+      audio.volume = Math.max(0, Math.min(1, audio.volume + Math.sign(diff) * step));
+    }, 60);
+  }
+
+  function toggleMusic() {
+    if (!musicAudio) {
+      musicAudio = new Audio('./audio/calm.mp3');
+      musicAudio.loop = true;
+      musicAudio.preload = 'none';
+      musicAudio.volume = 0;
+    }
+
+    if (!musicOn) {
+      musicOn = true;
+      el.musicToggleBtn.classList.add('is-on');
+      el.musicToggleBtn.setAttribute('aria-pressed', 'true');
+      el.musicPillIcon.textContent = '🔊';
+      el.musicPillLabel.textContent = 'Muzică ON';
+      musicAudio.play().then(() => {
+        fadeVolume(musicAudio, 0.42);
+      }).catch(() => {
+        musicOn = false;
+        el.musicToggleBtn.classList.remove('is-on');
+        el.musicToggleBtn.setAttribute('aria-pressed', 'false');
+        el.musicPillIcon.textContent = '🎵';
+        el.musicPillLabel.textContent = 'Muzică';
+        showToast('Nu am putut porni melodia. Încearcă din nou.');
+      });
+    } else {
+      musicOn = false;
+      el.musicToggleBtn.classList.remove('is-on');
+      el.musicToggleBtn.setAttribute('aria-pressed', 'false');
+      el.musicPillIcon.textContent = '🎵';
+      el.musicPillLabel.textContent = 'Muzică';
+      fadeVolume(musicAudio, 0, () => {
+        if (!musicOn) musicAudio.pause();
+      });
+    }
+  }
+
+  el.musicToggleBtn.addEventListener('click', toggleMusic);
 
   // Build progress dots
   const dotEls = [];
