@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061921" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Palpitații &amp; Panică" />
+  <meta
+    name="description"
+    content="Ghid interactiv gratuit pentru momentele cu palpitații și panică: cercul vicios, cauze normale, respirație abdominală cu sunet, adevăruri clinice și quiz. Salvabil local (offline)."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/prezentari/panica-puls/" />
+  <title>Palpitații &amp; Panică — Ghid Interactiv | Adrian-Francois Roșu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="../../aplicatii/fumat/icons/icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="studio-layout">
+    <!-- Scena 9:16 (filmabilă pentru Reels / utilizabilă direct pe telefon) -->
+    <main class="stage-9x16" id="stage" aria-label="Ghid interactiv — Palpitații și atac de panică">
+      <div id="spotlight" class="spotlight" hidden aria-hidden="true"></div>
+
+      <!-- Bară discretă sus: link site + indicator sunet / voce -->
+      <div class="stage-topbar">
+        <a class="stage-home-link" href="../../#aplicatii">← psihoterapie-nutritie.ro</a>
+        <button id="voiceToggleBtn" class="voice-pill is-attention" type="button" aria-pressed="false" title="Activează sunetul și ghidarea vocală">
+          🔇 <span id="voicePillLabel">Pornește sunetul</span>
+        </button>
+      </div>
+
+      <!-- Progres sus -->
+      <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+
+      <!-- SLIDE 0: HOOK + SLIDER ÎNAINTE -->
+      <section class="slide is-active" data-slide="0">
+        <div class="slide-center">
+          <span class="badge-warm">Ghid interactiv · Cu ghidare audio</span>
+          <h1 class="hero-title">Îți bate inima tare și te sperii?</h1>
+          <p class="hero-sub">
+            Înțelege ce se întâmplă în corp, calmează reacția fizică și testează-ți convingerile
+            pas cu pas.
+          </p>
+
+          <div class="fear-slider-card">
+            <div class="fear-head">
+              <label for="fearBeforeRange">Cât de speriat(ă) ești acum?</label>
+              <strong id="fearBeforeVal">7/10</strong>
+            </div>
+            <input id="fearBeforeRange" class="fear-range" type="range" min="0" max="10" value="7" />
+            <div class="fear-scale"><span>0 · Liniște</span><span>10 · Panică maximă</span></div>
+          </div>
+
+          <button type="button" class="stage-primary-btn js-next-slide">Începe →</button>
+          <p class="safety-inline">
+            Scop psiho-educativ. Pentru simptome cardiace noi sau neinvestigate, consultă medicul.
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 1: PASUL 1 + CERCUL VICIOS INTERACTIV -->
+      <section class="slide" data-slide="1" hidden>
+        <span class="step-kicker">Pasul 1 din 5</span>
+        <h2 class="slide-title">Oprește monitorizarea corpului</h2>
+
+        <div class="info-card">
+          <p>
+            Atenția <strong>concentrată</strong> pe bătăile inimii și verificarea repetată a
+            pulsului <strong>va menține sau va accentua palpitațiile</strong>.
+          </p>
+        </div>
+
+        <div class="cycle-head-row">
+          <p class="mini-heading">Cercul vicios al atacului de panică</p>
+          <button id="breakCycleBtn" class="cycle-break-btn" type="button">Unde rupi cercul?</button>
+        </div>
+        <div class="cycle-wrap" id="cycleWrap" aria-label="Cercul vicios al atacului de panică">
+          <svg class="cycle-svg" viewBox="0 0 320 250" role="img" aria-label="Stimul -> Gânduri catastrofice -> Adrenalină -> Focus pe corp">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6a77d" />
+              </marker>
+            </defs>
+            <!-- Săgeți circulare -->
+            <path class="cycle-arrow" d="M 192 36 Q 252 44 254 84" fill="none" stroke="#f6a77d" stroke-width="2.5" marker-end="url(#arr)" />
+            <path class="cycle-arrow" d="M 248 140 Q 236 178 198 196" fill="none" stroke="#f6a77d" stroke-width="2.5" marker-end="url(#arr)" />
+            <path class="cycle-arrow" d="M 122 196 Q 80 178 72 140" fill="none" stroke="#f6a77d" stroke-width="2.5" marker-end="url(#arr)" />
+            <path class="cycle-arrow" d="M 68 84 Q 74 44 128 36" fill="none" stroke="#f6a77d" stroke-width="2.5" marker-end="url(#arr)" />
+
+            <!-- Nod 1: Stimul -->
+            <rect x="92" y="10" width="136" height="44" rx="12" fill="#0f3d49" stroke="#78d6c6" stroke-width="1.5" />
+            <text x="160" y="28" text-anchor="middle" fill="#78d6c6" font-size="10" font-weight="700">1. STIMUL</text>
+            <text x="160" y="44" text-anchor="middle" fill="#f3f9f8" font-size="11.5" font-weight="700">bătăi rapide / stres</text>
+
+            <!-- Nod 2: Gânduri catastrofice (punct de rupere) -->
+            <g class="breakable-node">
+              <rect x="192" y="88" width="122" height="50" rx="12" fill="#3a231c" stroke="#f6a77d" stroke-width="1.5" />
+              <text x="253" y="108" text-anchor="middle" fill="#f6a77d" font-size="10" font-weight="700">2. GÂNDURI</text>
+              <text x="253" y="124" text-anchor="middle" fill="#fff0e8" font-size="11" font-weight="700">catastrofice</text>
+              <line class="break-slash" x1="202" y1="96" x2="304" y2="130" stroke="#5ad19f" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Nod 3: Amplificarea senzațiilor -->
+            <rect x="90" y="180" width="140" height="52" rx="12" fill="#3a231c" stroke="#f6a77d" stroke-width="1.5" />
+            <text x="160" y="200" text-anchor="middle" fill="#f6a77d" font-size="10" font-weight="700">3. ADRENALINĂ</text>
+            <text x="160" y="216" text-anchor="middle" fill="#fff0e8" font-size="11" font-weight="700">senzații amplificate</text>
+
+            <!-- Nod 4: Atenție pe corp (punct de rupere) -->
+            <g class="breakable-node">
+              <rect x="6" y="88" width="122" height="50" rx="12" fill="#0f3d49" stroke="#78d6c6" stroke-width="1.5" />
+              <text x="67" y="108" text-anchor="middle" fill="#78d6c6" font-size="10" font-weight="700">4. FOCUS</text>
+              <text x="67" y="124" text-anchor="middle" fill="#f3f9f8" font-size="11" font-weight="700">verifici pulsul</text>
+              <line class="break-slash" x1="16" y1="96" x2="118" y2="130" stroke="#5ad19f" stroke-width="3.5" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="slide-note" id="cycleNote">
+          Dacă scoți <strong>verificarea pulsului</strong> și atenția concentrată pe inimă, cercul își pierde combustibilul.
+        </p>
+      </section>
+
+      <!-- SLIDE 2: PASUL 2 — RELATIVIZARE -->
+      <section class="slide" data-slide="2" hidden>
+        <span class="step-kicker">Pasul 2 din 5</span>
+        <h2 class="slide-title">Relativizează: ce poate cauza palpitațiile?</h2>
+
+        <div class="contrast-row">
+          <div class="contrast-pill is-fact">
+            <small>FAPT</small>
+            <span>„Inima bate mai repede acum.”</span>
+          </div>
+          <div class="contrast-pill is-fear">
+            <small>PRESUPUNERE</small>
+            <span>„Sigur e ceva grav.”</span>
+          </div>
+        </div>
+
+        <p class="mini-heading">Alte explicații frecvente și realiste:</p>
+        <ul class="cause-list">
+          <li>„…fiindcă sunt <strong>speriat(ă)</strong> sau trec prin stres.”</li>
+          <li>„…fiindcă <strong>nu m-am odihnit bine</strong>.”</li>
+          <li>„…fiindcă am băut <strong>energizante, cafea sau alcool</strong> recent.”</li>
+          <li>„…fiindcă pot avea un <strong>deficit de magneziu, potasiu</strong> sau probleme cu <strong>tiroida</strong> (de verificat la medic).”</li>
+        </ul>
+
+        <p class="slide-note">
+          Un singur simptom poate avea multe explicații — <strong>nu</strong> sări automat la cea mai înspăimântătoare.
+        </p>
+      </section>
+
+      <!-- SLIDE 3: PASUL 3 — CALMAREA CORPULUI + SUNET RESPIRAȚIE -->
+      <section class="slide" data-slide="3" hidden>
+        <span class="step-kicker">Pasul 3 din 5</span>
+        <h2 class="slide-title">Calmează rapid reacția corpului</h2>
+
+        <div class="breath-widget">
+          <div id="breathCircle" class="breath-circle" role="status" aria-live="polite">
+            <strong id="breathCount">4-2-6</strong>
+            <span id="breathLabel">RESPIRĂ</span>
+            <small id="breathHint">Abdominal</small>
+          </div>
+          <div class="breath-actions">
+            <button id="breathToggleBtn" type="button" class="stage-secondary-btn">
+              Pornește respirația abdominală
+            </button>
+            <button id="chimeToggleBtn" type="button" class="chime-btn" aria-pressed="true" title="Semnal sonor la schimbarea fazei">
+              🔔 Ton
+            </button>
+          </div>
+          <p class="breath-tip">Inspiră încet pe nas lăsând <strong>abdomenul</strong> să se umfle ușor, apoi expiră lung (poți ține și ochii închiși).</p>
+        </div>
+
+        <div class="alt-technique-card">
+          <h3>Metodă rapidă pentru tahicardie:</h3>
+          <p>
+            <strong>Încordare musculară + ținerea respirației:</strong> încordează brațele, abdomenul
+            și coapsele, <strong>ține aerul 5 secunde</strong>, apoi relaxează brusc și expiră lent.
+            Repetă de 2–3 ori.
+          </p>
+          <small>Evită această metodă dacă ai contraindicații cardiace sau hipertensiune necontrolată.</small>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: PASUL 4 — ADEVĂRURI DESPRE ATACURILE DE PANICĂ -->
+      <section class="slide" data-slide="4" hidden>
+        <span class="step-kicker">Pasul 4 din 5</span>
+        <h2 class="slide-title">Adevăruri despre atacurile de panică</h2>
+
+        <div class="truths-stack">
+          <article class="truth-card">
+            <span class="truth-num">~1 din 3</span>
+            <div>
+              <h3>Sunt foarte frecvente</h3>
+              <p>Aproximativ o treime dintre oameni trăiesc cel puțin un atac de panică de-a lungul vieții.</p>
+            </div>
+          </article>
+
+          <article class="truth-card">
+            <span class="truth-num">0</span>
+            <div>
+              <h3>Nu a omorât pe nimeni</h3>
+              <p>Senzațiile sunt foarte intense și neplăcute, dar atacul de panică în sine nu este fatal.</p>
+            </div>
+          </article>
+
+          <article class="truth-card is-highlight">
+            <span class="truth-num">◎</span>
+            <div>
+              <h3>Același reflex ca frica reală</h3>
+              <p>
+                Aceleași senzații apar de fiecare dată când te sperii de ceva real — doar că aici
+                <strong>concentrarea este pe propriile senzații fizice</strong>, nu pe exterior.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: PASUL 5 — QUIZ CAUZE NORMALE -->
+      <section class="slide" data-slide="5" hidden>
+        <span class="step-kicker">Pasul 5 din 5 · Mini-Quiz</span>
+        <h2 class="slide-title">În care situații apar normal palpitații?</h2>
+        <p class="quiz-sub">Atinge toate variantele care crezi că pot da palpitații firești:</p>
+
+        <div id="quizOptions" class="quiz-grid"></div>
+
+        <button id="checkQuizBtn" type="button" class="stage-primary-btn">Verifică răspunsul</button>
+
+        <div id="quizFeedback" class="quiz-feedback" hidden></div>
+      </section>
+
+      <!-- SLIDE 6: COMPARAȚIE ÎNAINTE/DUPĂ + DESPRE MINE + SALVARE LOCALĂ -->
+      <section class="slide" data-slide="6" hidden>
+        <span class="step-kicker">Verificare finală &amp; Salvare</span>
+        <h2 class="slide-title">Cum te simți acum?</h2>
+
+        <div class="fear-slider-card is-compact">
+          <div class="fear-head">
+            <label for="fearAfterRange">Intensitatea fricii acum:</label>
+            <strong id="fearAfterVal">4/10</strong>
+          </div>
+          <input id="fearAfterRange" class="fear-range" type="range" min="0" max="10" value="4" />
+          <div id="fearDeltaText" class="fear-delta">La început era 7/10 → acum 4/10 (-3 puncte).</div>
+        </div>
+
+        <div class="author-card">
+          <h3>Adrian-Francois Roșu</h3>
+          <p class="author-role">
+            Psihoterapeut cognitiv-comportamental · Nutriționist (Master UMFCD București)
+          </p>
+          <p class="author-desc">
+            Aplicații gratuite pentru anxietate, depresie, pofta de dulce, mâncatul seara și
+            renunțarea la fumat. Ședințe <strong>100% online</strong>.
+          </p>
+        </div>
+
+        <div class="save-local-card">
+          <p>
+            Poți <strong>salva aplicația local pe telefon sau laptop</strong> (funcționează și fără internet).
+          </p>
+          <button id="installAppBtn" type="button" class="stage-primary-btn">
+            ⬇ Salvează aplicația local
+          </button>
+        </div>
+
+        <div class="contact-mini">
+          <a href="https://wa.me/40723179552" target="_blank" rel="noopener noreferrer">WhatsApp · 0723 179 552</a>
+          <a href="../../#aplicatii">psihoterapie-nutritie.ro</a>
+        </div>
+      </section>
+
+      <!-- Navigare discretă jos în interiorul scenei -->
+      <div class="stage-nav">
+        <button id="stagePrevBtn" type="button" aria-label="Pasul anterior">←</button>
+        <span id="stageStepLabel">1 / 7</span>
+        <button id="stageNextBtn" type="button" aria-label="Pasul următor">→</button>
+      </div>
+    </main>
+
+    <!-- Panou de filmare & teleprompter (afara cadrului 9:16) -->
+    <aside class="controls-panel" id="controlsPanel">
+      <div class="panel-head">
+        <h2>Panou filmare</h2>
+        <span id="stepCounter" class="step-badge">Slide 1 / 7</span>
+      </div>
+
+      <div class="script-box">
+        <small>Ghid voce (ce spui la acest slide):</small>
+        <p id="scriptText"></p>
+      </div>
+
+      <div class="btn-grid">
+        <button id="prevBtn" type="button">← Înapoi</button>
+        <button id="nextBtn" class="is-primary" type="button">Următorul (Space) →</button>
+      </div>
+
+      <div class="tool-list">
+        <button id="pointerBtn" type="button">🔦 Pointer luminos (P): <strong>OPRIT</strong></button>
+        <button id="resetBtn" type="button">↺ Revino la început (R)</button>
+        <button id="hideUiBtn" type="button">🎬 Ascunde panoul (H)</button>
+      </div>
+
+      <p class="panel-tip">
+        Pentru voce pe fundal în aplicație: pune fișierele opționale <code>audio/slide-0.mp3</code> … <code>slide-6.mp3</code> — aplicația le redă automat când utilizatorul apasă „Pornește sunetul”.
+      </p>
+
+      <a class="back-link" href="../../#aplicatii">← Înapoi la site</a>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
