@@ -1181,3 +1181,30 @@ body {
   border-radius: var(--radius-sm);
   padding: 8px 6px;
 }
+
+/* Ambient music toggle in top bar */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.music-btn {
+  border: 1px solid var(--border);
+  background: rgba(15, 113, 111, 0.22);
+  color: var(--teal-bright);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.music-btn.is-on {
+  border-color: var(--good);
+  color: var(--good);
+  background: rgba(90, 209, 159, 0.14);
+}

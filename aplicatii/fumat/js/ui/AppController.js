@@ -58,12 +58,18 @@ export class AppController {
     this.deferredInstallPrompt = null;
     this.toastTimerId = null;
 
+    // Ambient music (shared single MP3, lazy-loaded)
+    this.musicAudio = null;
+    this.musicOn = false;
+    this.fadeTimerId = null;
+
     this.el = {};
   }
 
   init() {
     this.cacheElements();
     this.bindNavigation();
+    this.bindMusic();
     this.bindInstallAndShare();
     this.bindSos();
     this.bindSocratic();
@@ -109,6 +115,9 @@ export class AppController {
     const ids = [
       'toast',
       'btn-install',
+      'btn-music',
+      'btn-music-icon',
+      'btn-music-label',
       'btn-top-back',
       'top-bar-title',
       'home-stat-days',
@@ -283,6 +292,65 @@ export class AppController {
         toast.hidden = true;
       }, 220);
     }, 2600);
+  }
+
+  bindMusic() {
+    const btn = this.el['btn-music'];
+    const icon = this.el['btn-music-icon'];
+    const label = this.el['btn-music-label'];
+    if (!btn) return;
+
+    const fadeVolume = (audio, target, onDone) => {
+      if (this.fadeTimerId) clearInterval(this.fadeTimerId);
+      const step = 0.04;
+      this.fadeTimerId = setInterval(() => {
+        const diff = target - audio.volume;
+        if (Math.abs(diff) <= step) {
+          audio.volume = target;
+          clearInterval(this.fadeTimerId);
+          this.fadeTimerId = null;
+          if (onDone) onDone();
+          return;
+        }
+        audio.volume = Math.max(0, Math.min(1, audio.volume + Math.sign(diff) * step));
+      }, 60);
+    };
+
+    btn.addEventListener('click', () => {
+      if (!this.musicAudio) {
+        this.musicAudio = new Audio('../../prezentari/panica-puls/audio/calm.mp3');
+        this.musicAudio.loop = true;
+        this.musicAudio.preload = 'none';
+        this.musicAudio.volume = 0;
+      }
+
+      if (!this.musicOn) {
+        this.musicOn = true;
+        btn.classList.add('is-on');
+        btn.setAttribute('aria-pressed', 'true');
+        if (icon) icon.textContent = '🔊';
+        if (label) label.textContent = 'ON';
+        this.musicAudio.play().then(() => {
+          fadeVolume(this.musicAudio, 0.4);
+        }).catch(() => {
+          this.musicOn = false;
+          btn.classList.remove('is-on');
+          btn.setAttribute('aria-pressed', 'false');
+          if (icon) icon.textContent = '🎵';
+          if (label) label.textContent = 'Muzică';
+          this.showToast('Nu am putut porni melodia. Încearcă din nou.');
+        });
+      } else {
+        this.musicOn = false;
+        btn.classList.remove('is-on');
+        btn.setAttribute('aria-pressed', 'false');
+        if (icon) icon.textContent = '🎵';
+        if (label) label.textContent = 'Muzică';
+        fadeVolume(this.musicAudio, 0, () => {
+          if (!this.musicOn) this.musicAudio.pause();
+        });
+      }
+    });
   }
 
   bindInstallAndShare() {

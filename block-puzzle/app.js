@@ -70,6 +70,7 @@
     floatLayer: document.getElementById('floatLayer'),
     dragGhost: document.getElementById('dragGhost'),
     soundBtn: document.getElementById('soundBtn'),
+    musicBtn: document.getElementById('musicBtn'),
     newGameBtn: document.getElementById('newGameBtn'),
     installBtn: document.getElementById('installBtn'),
     timerToggleBtn: document.getElementById('timerToggleBtn'),
@@ -555,6 +556,58 @@
   }
 
   // Controls & PWA
+  let musicAudio = null;
+  let musicOn = false;
+  let musicFadeId = null;
+
+  function fadeMusic(audio, target, onDone) {
+    if (musicFadeId) clearInterval(musicFadeId);
+    const step = 0.04;
+    musicFadeId = setInterval(() => {
+      const diff = target - audio.volume;
+      if (Math.abs(diff) <= step) {
+        audio.volume = target;
+        clearInterval(musicFadeId);
+        musicFadeId = null;
+        if (onDone) onDone();
+        return;
+      }
+      audio.volume = Math.max(0, Math.min(1, audio.volume + Math.sign(diff) * step));
+    }, 60);
+  }
+
+  el.musicBtn.addEventListener('click', () => {
+    if (!musicAudio) {
+      musicAudio = new Audio('../prezentari/panica-puls/audio/calm.mp3');
+      musicAudio.loop = true;
+      musicAudio.preload = 'none';
+      musicAudio.volume = 0;
+    }
+    if (!musicOn) {
+      musicOn = true;
+      el.musicBtn.classList.add('is-ready');
+      el.musicBtn.setAttribute('aria-pressed', 'true');
+      el.musicBtn.textContent = '🎶';
+      musicAudio.play().then(() => {
+        fadeMusic(musicAudio, 0.36);
+      }).catch(() => {
+        musicOn = false;
+        el.musicBtn.classList.remove('is-ready');
+        el.musicBtn.setAttribute('aria-pressed', 'false');
+        el.musicBtn.textContent = '🎵';
+        showToast('Nu am putut porni melodia. Încearcă din nou.');
+      });
+    } else {
+      musicOn = false;
+      el.musicBtn.classList.remove('is-ready');
+      el.musicBtn.setAttribute('aria-pressed', 'false');
+      el.musicBtn.textContent = '🎵';
+      fadeMusic(musicAudio, 0, () => {
+        if (!musicOn) musicAudio.pause();
+      });
+    }
+  });
+
   el.soundBtn.addEventListener('click', () => {
     state.soundOn = !state.soundOn;
     el.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
