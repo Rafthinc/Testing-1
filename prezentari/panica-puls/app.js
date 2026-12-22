@@ -3,17 +3,6 @@
 
   const TOTAL_SLIDES = 7;
 
-  // Fișierele audio opționale cu vocea ta (dacă le adaugi în folderul ./audio/, se redau automat)
-  const AUDIO_FILES = [
-    './audio/slide-0.mp3',
-    './audio/slide-1.mp3',
-    './audio/slide-2.mp3',
-    './audio/slide-3.mp3',
-    './audio/slide-4.mp3',
-    './audio/slide-5.mp3',
-    './audio/slide-6.mp3',
-  ];
-
   const VOICE_SCRIPTS = [
     '„Îți bate inima tare și imediat te sperii? Notează mai întâi cât de speriat ești acum, de la 0 la 10, apoi hai să parcurgem împreună pașii.”',
     '„Pasul 1: oprește verificarea pulsului. Atenția concentrată pe inimă va menține sau va accentua palpitațiile — așa se închide cercul vicios al atacului de panică.”',
@@ -42,10 +31,6 @@
   let slideIndex = 0;
   let pointerOn = false;
   let deferredInstall = null;
-  let soundEnabled = false;
-  let chimeEnabled = true;
-  let currentVoiceAudio = null;
-  let audioCtx = null;
 
   // Breathing state
   let breathRunning = false;
@@ -64,8 +49,6 @@
     stage: document.getElementById('stage'),
     spotlight: document.getElementById('spotlight'),
     dots: document.getElementById('progressDots'),
-    voiceToggleBtn: document.getElementById('voiceToggleBtn'),
-    voicePillLabel: document.getElementById('voicePillLabel'),
     fearBeforeRange: document.getElementById('fearBeforeRange'),
     fearBeforeVal: document.getElementById('fearBeforeVal'),
     fearAfterRange: document.getElementById('fearAfterRange'),
@@ -90,7 +73,7 @@
     breathLabel: document.getElementById('breathLabel'),
     breathHint: document.getElementById('breathHint'),
     breathToggleBtn: document.getElementById('breathToggleBtn'),
-    chimeToggleBtn: document.getElementById('chimeToggleBtn'),
+    hold5Btn: document.getElementById('hold5Btn'),
     quizOptions: document.getElementById('quizOptions'),
     checkQuizBtn: document.getElementById('checkQuizBtn'),
     quizFeedback: document.getElementById('quizFeedback'),
@@ -105,68 +88,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { el.toast.hidden = true; }, 3400);
   }
-
-  function playGentleTone(freq, duration = 0.24) {
-    if (!chimeEnabled) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration + 0.02);
-    } catch {
-      // silent
-    }
-  }
-
-  function stopVoiceAudio() {
-    if (currentVoiceAudio) {
-      currentVoiceAudio.pause();
-      currentVoiceAudio.currentTime = 0;
-      currentVoiceAudio = null;
-    }
-  }
-
-  function playSlideVoice(idx, userTriggered = false) {
-    stopVoiceAudio();
-    if (!soundEnabled) return;
-    const src = AUDIO_FILES[idx];
-    if (!src) return;
-    const audio = new Audio(src);
-    currentVoiceAudio = audio;
-    audio.play().catch(() => {
-      // Dacă fișierele audio/slide-X.mp3 nu sunt încă adăugate, rămânem liniștit pe semnalele sonore
-      if (userTriggered) {
-        showToast('Sunet activat (tonuri de respirație). Vocea va porni automat după ce adaugi MP3-urile în audio/.');
-      }
-    });
-  }
-
-  function toggleVoice() {
-    soundEnabled = !soundEnabled;
-    el.voiceToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
-    el.voiceToggleBtn.classList.toggle('is-on', soundEnabled);
-    el.voiceToggleBtn.classList.toggle('is-attention', !soundEnabled);
-    el.voiceToggleBtn.firstChild.textContent = soundEnabled ? '🔊 ' : '🔇 ';
-    el.voicePillLabel.textContent = soundEnabled ? 'Sunet activ' : 'Pornește sunetul';
-
-    if (soundEnabled) {
-      playGentleTone(392, 0.16);
-      playSlideVoice(slideIndex, true);
-    } else {
-      stopVoiceAudio();
-    }
-  }
-
-  el.voiceToggleBtn.addEventListener('click', toggleVoice);
 
   // Build progress dots
   const dotEls = [];
@@ -209,7 +130,7 @@
     el.breakCycleBtn.textContent = cycleBroken ? 'Arată cercul complet' : 'Unde rupi cercul?';
     el.cycleNote.textContent = cycleBroken
       ? 'Exact aici rupi cercul: oprești verificarea pulsului și eticheta catastrofică — adrenalina scade singură.'
-      : 'Dacă scoți verificarea pulsului și atenția concentrată pe inimă, cercul își pierde combustibilul.';
+      : 'Apasă pe butonul verde „Unde rupi cercul?” ca să vezi ce oprește reacția.';
   });
 
   function renderSlide() {
@@ -225,10 +146,11 @@
     el.stageStepLabel.textContent = `${slideIndex + 1} / ${TOTAL_SLIDES}`;
     el.prevBtn.disabled = slideIndex === 0;
     el.stagePrevBtn.disabled = slideIndex === 0;
+    el.stageNextBtn.textContent = slideIndex === TOTAL_SLIDES - 1 ? 'Reia ↺' : 'Continuă →';
     el.nextBtn.textContent = slideIndex === TOTAL_SLIDES - 1 ? '↺ Reia (Space)' : 'Următorul (Space) →';
 
     if (slideIndex !== 3 && breathRunning) stopBreathing();
-    if (soundEnabled) playSlideVoice(slideIndex, false);
+    if (slideIndex !== 3) stopHold5();
   }
 
   function nextSlide() {
@@ -256,7 +178,6 @@
     breathPhaseIdx = 0;
     breathSec = BREATH_PHASES[0].seconds;
     el.breathToggleBtn.textContent = 'Oprește respirația';
-    playGentleTone(BREATH_PHASES[0].freq, 0.28);
     renderBreath();
     clearInterval(breathTimerId);
     breathTimerId = setInterval(() => {
@@ -264,7 +185,6 @@
       if (breathSec <= 0) {
         breathPhaseIdx = (breathPhaseIdx + 1) % BREATH_PHASES.length;
         breathSec = BREATH_PHASES[breathPhaseIdx].seconds;
-        playGentleTone(BREATH_PHASES[breathPhaseIdx].freq, 0.28);
       }
       renderBreath();
     }, 1000);
@@ -285,11 +205,38 @@
     else startBreathing();
   });
 
-  el.chimeToggleBtn.addEventListener('click', () => {
-    chimeEnabled = !chimeEnabled;
-    el.chimeToggleBtn.classList.toggle('is-off', !chimeEnabled);
-    el.chimeToggleBtn.setAttribute('aria-pressed', String(chimeEnabled));
-    el.chimeToggleBtn.textContent = chimeEnabled ? '🔔 Ton' : '🔕 Mut';
+  // Mini-timer 5s (încordare musculară + ținerea respirației)
+  let hold5Id = null;
+  function stopHold5() {
+    if (hold5Id) {
+      clearInterval(hold5Id);
+      hold5Id = null;
+    }
+    el.hold5Btn.classList.remove('is-running');
+    el.hold5Btn.textContent = 'Pornește cronometrul de 5s';
+  }
+
+  el.hold5Btn.addEventListener('click', () => {
+    if (hold5Id) {
+      stopHold5();
+      return;
+    }
+    let left = 5;
+    el.hold5Btn.classList.add('is-running');
+    el.hold5Btn.textContent = `Încordează & ține aerul: ${left}s`;
+    hold5Id = setInterval(() => {
+      left -= 1;
+      if (left <= 0) {
+        clearInterval(hold5Id);
+        hold5Id = null;
+        el.hold5Btn.textContent = 'Relaxează brusc & expiră lent ✓';
+        setTimeout(() => {
+          if (!hold5Id) stopHold5();
+        }, 3200);
+        return;
+      }
+      el.hold5Btn.textContent = `Încordează & ține aerul: ${left}s`;
+    }, 1000);
   });
 
   // Quiz

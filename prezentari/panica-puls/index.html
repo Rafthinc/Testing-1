@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Palpitații &amp; Panică" />
   <meta
     name="description"
-    content="Ghid interactiv gratuit pentru momentele cu palpitații și panică: cercul vicios, cauze normale, respirație abdominală cu sunet, adevăruri clinice și quiz. Salvabil local (offline)."
+    content="Ghid interactiv gratuit pentru momentele cu palpitații și panică: cercul vicios, cauze normale, respirație abdominală, adevăruri clinice și quiz. Salvabil local (offline)."
   />
   <link rel="canonical" href="https://psihoterapie-nutritie.ro/prezentari/panica-puls/" />
   <title>Palpitații &amp; Panică — Ghid Interactiv | Adrian-Francois Roșu</title>
@@ -26,12 +26,9 @@
     <main class="stage-9x16" id="stage" aria-label="Ghid interactiv — Palpitații și atac de panică">
       <div id="spotlight" class="spotlight" hidden aria-hidden="true"></div>
 
-      <!-- Bară discretă sus: link site + indicator sunet / voce -->
+      <!-- Bară discretă sus -->
       <div class="stage-topbar">
         <a class="stage-home-link" href="../../#aplicatii">← psihoterapie-nutritie.ro</a>
-        <button id="voiceToggleBtn" class="voice-pill is-attention" type="button" aria-pressed="false" title="Activează sunetul și ghidarea vocală">
-          🔇 <span id="voicePillLabel">Pornește sunetul</span>
-        </button>
       </div>
 
       <!-- Progres sus -->
@@ -40,7 +37,7 @@
       <!-- SLIDE 0: HOOK + SLIDER ÎNAINTE -->
       <section class="slide is-active" data-slide="0">
         <div class="slide-center">
-          <span class="badge-warm">Ghid interactiv · Cu ghidare audio</span>
+          <span class="badge-warm">Ghid interactiv · Pași simpli</span>
           <h1 class="hero-title">Îți bate inima tare și te sperii?</h1>
           <p class="hero-sub">
             Înțelege ce se întâmplă în corp, calmează reacția fizică și testează-ți convingerile
@@ -121,7 +118,7 @@
         </div>
 
         <p class="slide-note" id="cycleNote">
-          Dacă scoți <strong>verificarea pulsului</strong> și atenția concentrată pe inimă, cercul își pierde combustibilul.
+          Apasă pe butonul verde <strong>„Unde rupi cercul?”</strong> ca să vezi ce oprește reacția.
         </p>
       </section>
 
@@ -169,20 +166,18 @@
             <button id="breathToggleBtn" type="button" class="stage-secondary-btn">
               Pornește respirația abdominală
             </button>
-            <button id="chimeToggleBtn" type="button" class="chime-btn" aria-pressed="true" title="Semnal sonor la schimbarea fazei">
-              🔔 Ton
-            </button>
           </div>
-          <p class="breath-tip">Inspiră încet pe nas lăsând <strong>abdomenul</strong> să se umfle ușor, apoi expiră lung (poți ține și ochii închiși).</p>
+          <p class="breath-tip">Inspiră încet pe nas lăsând <strong>abdomenul</strong> să se umfle ușor, apoi expiră lung.</p>
         </div>
 
         <div class="alt-technique-card">
-          <h3>Metodă rapidă pentru tahicardie:</h3>
+          <h3>Metodă rapidă pentru bătăi accelerate ale inimii:</h3>
           <p>
             <strong>Încordare musculară + ținerea respirației:</strong> încordează brațele, abdomenul
             și coapsele, <strong>ține aerul 5 secunde</strong>, apoi relaxează brusc și expiră lent.
             Repetă de 2–3 ori.
           </p>
+          <button id="hold5Btn" type="button" class="hold5-btn">Pornește cronometrul de 5s</button>
           <small>Evită această metodă dacă ai contraindicații cardiace sau hipertensiune necontrolată.</small>
         </div>
       </section>
@@ -279,7 +274,7 @@
       <div class="stage-nav">
         <button id="stagePrevBtn" type="button" aria-label="Pasul anterior">←</button>
         <span id="stageStepLabel">1 / 7</span>
-        <button id="stageNextBtn" type="button" aria-label="Pasul următor">→</button>
+        <button id="stageNextBtn" class="is-continue" type="button" aria-label="Pasul următor">Continuă →</button>
       </div>
     </main>
 
@@ -307,7 +302,7 @@
       </div>
 
       <p class="panel-tip">
-        Pentru voce pe fundal în aplicație: pune fișierele opționale <code>audio/slide-0.mp3</code> … <code>slide-6.mp3</code> — aplicația le redă automat când utilizatorul apasă „Pornește sunetul”.
+        Aplicația este 100% autonomă (fără dependență de sunet). Folosește acest panou doar când filmezi cu vocea ta.
       </p>
 
       <a class="back-link" href="../../#aplicatii">← Înapoi la site</a>

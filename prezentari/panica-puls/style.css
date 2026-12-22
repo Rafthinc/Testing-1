@@ -548,8 +548,28 @@ body {
 }
 
 .alt-technique-card small {
+  display: block;
   font-size: 0.64rem;
   color: var(--muted);
+  margin-top: 5px;
+}
+
+.hold5-btn {
+  width: 100%;
+  border: 1px solid rgba(246, 167, 125, 0.55);
+  background: rgba(246, 167, 125, 0.16);
+  color: #fff0e8;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hold5-btn.is-running {
+  background: rgba(90, 209, 159, 0.22);
+  border-color: var(--good);
+  color: #e7fbf2;
 }
 
 /* Truths */
@@ -752,6 +772,15 @@ body {
   font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+.stage-nav button.is-continue {
+  width: auto;
+  padding: 0 12px;
+  font-size: 0.78rem;
+  background: rgba(120, 214, 198, 0.16);
+  border-color: rgba(120, 214, 198, 0.45);
+  color: var(--teal);
 }
 
 .stage-nav button:disabled {

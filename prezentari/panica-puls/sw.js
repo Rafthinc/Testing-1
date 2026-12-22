@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pn-panica-puls-v1.1.1';
+const CACHE_NAME = 'pn-panica-puls-v1.1.3';
 const STATIC_ASSETS = [
   './',
   './index.html',
