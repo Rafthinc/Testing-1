@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060d18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Insomnie" />
+  <meta
+    name="description"
+    content="Suferi de insomnie? Ghid practic și liniștitor inspirat din psihoterapie cognitiv-comportamentală și nutriție: gânduri de noapte, respirație lentă, relaxare și magneziu. Fără tabele, salvabil local."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/aplicatii/insomnie/" />
+  <title>Suferi de insomnie? — Ghid Practic | Adrian-Francois Roșu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="night-backdrop">
+    <main class="phone-stage" aria-label="Ghid practic pentru insomnie">
+      <!-- Bară discretă sus -->
+      <header class="topbar">
+        <a class="back-link" href="../../#aplicatii">← psihoterapie-nutritie.ro</a>
+        <button id="musicBtn" class="music-pill" type="button" aria-pressed="false" title="Muzică calmă de fundal">
+          <span id="musicIcon" aria-hidden="true">🎵</span>
+          <span id="musicLabel">Muzică calmă</span>
+        </button>
+      </header>
+
+      <!-- Progres 7 pași -->
+      <div class="progress-dots" id="progressDots" aria-hidden="true"></div>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 1: HOOK DIRECT                                       -->
+      <!-- ========================================================== -->
+      <section class="slide is-active" data-slide="0">
+        <div class="center-stack">
+          <div class="moon-art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="96" height="96">
+              <defs>
+                <radialGradient id="mg" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f3d2a4" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#060d18" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="56" fill="url(#mg)" />
+              <path d="M68 24a34 34 0 1 0 24 58 28 28 0 1 1-24-58z" fill="#e8b87d" />
+              <circle cx="84" cy="36" r="2.6" fill="#8fc7c0" />
+              <circle cx="94" cy="52" r="1.8" fill="#f3dfc4" opacity="0.8" />
+              <circle cx="30" cy="34" r="1.6" fill="#f3dfc4" opacity="0.6" />
+            </svg>
+          </div>
+
+          <h1 class="hero-title">Suferi de insomnie?</h1>
+          <p class="hero-sub">
+            Iată un ghid practic și liniștitor, inspirat din
+            <strong>psihoterapie cognitiv-comportamentală</strong> și <strong>nutriție</strong> —
+            fără tabele și fără efort.
+          </p>
+
+          <div class="author-badge">
+            <strong>Adrian-Francois Roșu</strong>
+            <span>Psihoterapeut cognitiv-comportamental · Nutriționist (Master UMFCD București)</span>
+          </div>
+
+          <button type="button" class="primary-btn js-next">Start →</button>
+          <p class="gentle-note">Poți porni și muzica calmă din colțul de sus.</p>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 2: REGULA DE AUR — NU TE LUPTA CU PATUL              -->
+      <!-- ========================================================== -->
+      <section class="slide" data-slide="1" hidden>
+        <span class="kicker">Pasul 1 · Liniștește presiunea</span>
+        <h2 class="slide-title">Nu te lupta cu patul</h2>
+        <p class="lead">
+          Somnul nu vine la comandă. Cu cât te străduiești mai tare să adormi, cu atât creierul
+          primește semnalul că există o problemă.
+        </p>
+
+        <div class="calm-card">
+          <h3>Oprește uitatul la ceas</h3>
+          <p>
+            Calculul <em>„mai am doar 4 ore până sună alarma”</em> declanșează instant adrenalină.
+            Întoarce telefonul cu ecranul în jos.
+          </p>
+        </div>
+
+        <div class="calm-card is-accent">
+          <h3>Regula celor 20 de minute</h3>
+          <p>
+            Dacă stai treaz(ă) și frustrat(ă) mai mult de ~20 de minute, ridică-te puțin într-o
+            lumină caldă și slabă (fără ecrane luminoase). Revino în pat doar când revine somnolența.
+          </p>
+        </div>
+
+        <p class="whisper">Scopul tău din noaptea asta este <strong>odihna</strong>, nu perfecțiunea.</p>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 3: RESTRUCTURAREA GÂNDURILOR (FĂRĂ TABELE!)          -->
+      <!-- ========================================================== -->
+      <section class="slide" data-slide="2" hidden>
+        <span class="kicker">Pasul 2 · Gânduri de noapte</span>
+        <h2 class="slide-title">Atinge gândul care te ține treaz(ă)</h2>
+        <p class="lead">Fiecare card se transformă într-o perspectivă mai calmă și mai realistă:</p>
+
+        <div id="thoughtCards" class="thought-stack"></div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 4: RESPIRAȚIE & RELAXARE MUSCULARĂ                   -->
+      <!-- ========================================================== -->
+      <section class="slide" data-slide="3" hidden>
+        <span class="kicker">Pasul 3 · Relaxare în corp</span>
+        <h2 class="slide-title">Încetinește ritmul corpului</h2>
+
+        <div class="breath-wrap">
+          <div id="breathCircle" class="breath-circle" role="status" aria-live="polite">
+            <strong id="breathCount">4-2-6</strong>
+            <span id="breathLabel">RESPIRĂ</span>
+            <small id="breathHint">Lent, fără efort</small>
+          </div>
+          <div class="breath-btns">
+            <button id="breathBtn" type="button" class="secondary-btn">Pornește respirația</button>
+            <button id="rhythmBtn" type="button" class="chip-btn" title="Schimbă ritmul">Ritm: 4-2-6</button>
+          </div>
+        </div>
+
+        <div class="relax-strip">
+          <h3>Relaxare rapidă (atinge fiecare zonă):</h3>
+          <div id="bodyZones" class="zone-grid"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 5: PARCHEAZĂ GÂNDUL (OPȚIONAL, 1 SINGUR RÂND)        -->
+      <!-- ========================================================== -->
+      <section class="slide" data-slide="4" hidden>
+        <span class="kicker">Pasul 4 · Opțional</span>
+        <h2 class="slide-title">Parchează grija pentru mâine</h2>
+        <p class="lead">
+          Nu e un jurnal și nu trebuie să scrii mult. Dacă îți revine o grijă, las-o aici până
+          dimineață — creierul se poate odihni când știe că nu o uită.
+        </p>
+
+        <div class="calm-card is-accent">
+          <label class="field-label" for="parkInput">Un singur lucru pe care îl las pentru mâine:</label>
+          <textarea
+            id="parkInput"
+            class="night-input"
+            rows="3"
+            placeholder="Scrie 1 propoziție sau sari liniștit peste acest pas..."
+          ></textarea>
+          <div class="park-actions">
+            <button id="parkSaveBtn" type="button" class="secondary-btn">Lasă-l pentru mâine</button>
+            <button id="parkClearBtn" type="button" class="chip-btn">Șterge</button>
+          </div>
+          <p id="parkStatus" class="park-status" hidden></p>
+        </div>
+
+        <p class="whisper">Mâine vei avea mintea mai odihnită ca să rezolvi acest lucru.</p>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 6: NUTRIȚIE & FACTORI FIZICI (UMFCD)                 -->
+      <!-- ========================================================== -->
+      <section class="slide" data-slide="5" hidden>
+        <span class="kicker">Pasul 5 · Nutriție &amp; Somn</span>
+        <h2 class="slide-title">Ce ajută corpul să adoarmă mai ușor</h2>
+
+        <div class="nutri-stack">
+          <article class="calm-card is-accent">
+            <h3>Magneziul &amp; relaxarea nervoasă</h3>
+            <p>
+              Un aport bun de <strong>magneziu</strong> susține relaxarea musculară și a sistemului
+              nervos. Surse alimentare: <em>semințe de dovleac, nuci, migdale, leguminoase, legume verzi</em>.
+            </p>
+            <small class="tiny-note">Pentru suplimente (ex. glicinat de magneziu), discută doza cu medicul sau farmacistul.</small>
+          </article>
+
+          <article class="calm-card">
+            <h3>Cină ușoară, cu 2–3 ore înainte</h3>
+            <p>
+              Mesele grele sau foarte dulci târziu în noapte mențin digestia și glicemia active.
+              O cină echilibrată cu proteine ușoare și legume ajută liniștea fizică.
+            </p>
+          </article>
+
+          <article class="calm-card">
+            <h3>Cafeina, alcoolul &amp; nicotina</h3>
+            <p>
+              Cafeina rămâne <strong>6–8 ore</strong> în corp. Alcoolul dă somnolență aparentă, dar
+              fragmentează somnul profund în a doua parte a nopții.
+            </p>
+          </article>
+
+          <article class="calm-card">
+            <h3>Lumină caldă &amp; cameră răcoroasă</h3>
+            <p>
+              Temperatura ideală de somn este în jur de <strong>18–19°C</strong>, cu lumină caldă
+              și telefonul lăsat deoparte cu 30–60 de minute înainte.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 7: NOAPTE BUNĂ & SALVARE LOCALĂ                      -->
+      <!-- ========================================================== -->
+      <section class="slide" data-slide="6" hidden>
+        <div class="center-stack">
+          <div class="moon-art small" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="70" height="70">
+              <circle cx="60" cy="60" r="46" fill="#e8b87d" opacity="0.14" />
+              <path d="M68 26a32 32 0 1 0 22 54 26 26 0 1 1-22-54z" fill="#e8b87d" />
+            </svg>
+          </div>
+
+          <h2 class="slide-title">Poți lăsa telefonul jos acum</h2>
+          <p class="hero-sub">
+            Respiră lent, relaxează umerii și permite-i corpului să se odihnească. Nu trebuie să
+            forțezi somnul — doar să te simți puțin mai liniștit(ă).
+          </p>
+
+          <div class="calm-card is-accent full-w">
+            <p class="save-copy">
+              Păstrează acest ghid la îndemână (funcționează <strong>și fără internet</strong>):
+            </p>
+            <button id="installBtn" type="button" class="primary-btn">⬇ Salvează aplicația pe telefon</button>
+          </div>
+
+          <div class="contact-row">
+            <a href="https://wa.me/40723179552" target="_blank" rel="noopener noreferrer">WhatsApp · 0723 179 552</a>
+            <a href="../../#aplicatii">psihoterapie-nutritie.ro</a>
+          </div>
+
+          <p class="disclaimer">
+            Material psiho-educativ. Dacă insomnia persistă câteva săptămâni sau afectează puternic
+            viața zilnică, discută cu un medic sau specialist.
+          </p>
+        </div>
+      </section>
+
+      <!-- Navigare jos -->
+      <nav class="bottom-nav" aria-label="Navigare între pași">
+        <button id="prevBtn" type="button" aria-label="Pasul anterior">←</button>
+        <span id="stepLabel">1 / 7</span>
+        <button id="nextBtn" class="is-continue" type="button" aria-label="Pasul următor">Continuă →</button>
+      </nav>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
