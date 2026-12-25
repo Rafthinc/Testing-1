@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#d8e6df" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Peisaj Hex" />
+  <meta
+    name="description"
+    content="Peisaj Hex — joc relaxant de construcție cu piese hexagonale (păduri, sate, grâu, râuri). Ideal pentru o pauză calmă de 5–10 minute. Gratuit, fără cont, instalabil (PWA)."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/peisaj-hex/" />
+  <title>Peisaj Hex — Joc Relaxant | psihoterapie-nutritie.ro</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css?v=1.0.0" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="game-viewport">
+    <canvas id="gameCanvas" aria-label="Tablă hexagonală Peisaj Hex"></canvas>
+
+    <!-- HUD sus -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <a class="pill-btn" href="../#jocuri" title="Înapoi la jocuri">← Acasă</a>
+        <button id="installBtn" class="pill-btn pill-accent" type="button" hidden>⬇ Instalează</button>
+      </div>
+
+      <div class="score-cluster" aria-live="polite">
+        <div class="stat-pill">
+          <span class="stat-label">Scor</span>
+          <strong id="scoreVal">0</strong>
+        </div>
+        <div class="stat-pill stat-best">
+          <span class="stat-label">Record</span>
+          <strong id="bestVal">0</strong>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="sfxBtn" class="icon-btn" type="button" title="Sunet efecte" aria-pressed="true">🔊</button>
+        <button id="musicBtn" class="icon-btn" type="button" title="Muzică calmă de fundal" aria-pressed="false">🎵</button>
+        <button id="centerBtn" class="icon-btn" type="button" title="Centrează harta">⌖</button>
+      </div>
+    </header>
+
+    <!-- Banner obiectiv activ (sus, discret) -->
+    <div id="questPill" class="quest-pill" aria-live="polite" hidden>
+      <span id="questIcon" aria-hidden="true">🌲</span>
+      <span id="questText">Pădure: 1 / 5</span>
+      <span class="quest-reward">+5 piese</span>
+    </div>
+
+    <!-- Floating feedback toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Dock jos: Piesa curentă + Următoarea + Controale -->
+    <footer class="hud-bottom">
+      <div class="stack-card">
+        <div class="next-preview-wrap" title="Următoarea piesă">
+          <canvas id="nextCanvas" width="72" height="72"></canvas>
+          <span class="preview-tag">Urm.</span>
+        </div>
+        <div class="current-preview-wrap" title="Piesa curentă (click sau R pentru rotire)">
+          <canvas id="currentCanvas" width="112" height="112"></canvas>
+          <span id="tilesLeftBadge" class="tiles-badge">20</span>
+        </div>
+      </div>
+
+      <div class="controls-card">
+        <button id="rotateBtn" class="ctrl-btn" type="button" title="Rotește 60° (R sau click dreapta)">
+          <span class="ctrl-icon" aria-hidden="true">↻</span>
+          <span>Rotește</span>
+        </button>
+        <button id="placeBtn" class="ctrl-btn ctrl-primary" type="button" disabled title="Așază piesa pe locul selectat">
+          <span class="ctrl-icon" aria-hidden="true">✓</span>
+          <span>Așază</span>
+        </button>
+      </div>
+
+      <div class="mini-hint">
+        <span>Trage harta · Scroll zoom · <strong>R</strong> rotește</span>
+      </div>
+    </footer>
+
+    <!-- Modal Sfârșit de Joc -->
+    <div id="endModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="endTitle" hidden>
+      <div class="modal-card">
+        <div class="modal-icon" aria-hidden="true">🌿</div>
+        <h2 id="endTitle">Peisajul tău e complet!</h2>
+        <p class="modal-sub">O pauză calmă și frumoasă. Poți începe oricând un peisaj nou.</p>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <span>Scor final</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div class="summary-box">
+            <span>Record</span>
+            <strong id="finalBest">0</strong>
+          </div>
+          <div class="summary-box">
+            <span>Plasări perfecte</span>
+            <strong id="finalPerfects">0</strong>
+          </div>
+          <div class="summary-box">
+            <span>Obiective îndeplinite</span>
+            <strong id="finalQuests">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="replayBtn" class="ctrl-btn ctrl-primary modal-play" type="button">Joacă din nou</button>
+          <a class="pill-btn modal-home" href="../#jocuri">← Înapoi la jocuri</a>
+        </div>
+
+        <p class="clinic-note">
+          Joc gratuit creat pentru pauze de relaxare de
+          <a href="../#despre"><strong>Adrian-Francois Roșu</strong></a>
+          — psihoterapeut &amp; nutriționist (psihoterapie-nutritie.ro).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js?v=1.0.0"></script>
+</body>
+</html>

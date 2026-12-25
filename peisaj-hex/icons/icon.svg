@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#dce9e4"/>
+  <!-- Hexagon principal -->
+  <polygon points="108,64 86,102 42,102 20,64 42,26 86,26" fill="#9ac472" stroke="#fffdf8" stroke-width="5"/>
+  <!-- Pădure stânga -->
+  <polygon points="48,36 32,70 64,70" fill="#3f7359"/>
+  <polygon points="48,28 36,52 60,52" fill="#5da363"/>
+  <!-- Căsuță dreapta -->
+  <rect x="64" y="58" width="26" height="22" fill="#f8f0e0"/>
+  <polygon points="58,58 77,40 96,58" fill="#c45b47"/>
+  <!-- Râu jos -->
+  <path d="M36 90 Q64 80 92 90 L86 100 L42 100 Z" fill="#5da9cc"/>
+</svg>
