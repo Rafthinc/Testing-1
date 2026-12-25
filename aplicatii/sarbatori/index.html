@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5efe4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Calorii de sărbători" />
+  <meta
+    name="description"
+    content="Tu câte calorii îți faci cadou de sărbători? Aplicație interactivă gratuită cu 7 gânduri permisive care duc la mâncat sau băut excesiv și alternative raționale ușor de memorat."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/aplicatii/sarbatori/" />
+  <title>Tu câte calorii îți faci cadou de sărbători? | Adrian-Francois Roșu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css?v=1.2.0" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="page-bg">
+    <main class="app-shell" aria-label="Provocarea gândurilor permisive de sărbători">
+      <!-- Bară discretă sus -->
+      <header class="topbar">
+        <a class="back-home" href="../../#aplicatii">← psihoterapie-nutritie.ro</a>
+        <button id="installBtn" class="install-pill" type="button" hidden>
+          <span aria-hidden="true">⬇</span> Instalează
+        </button>
+      </header>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 1: HOOK                                              -->
+      <!-- ========================================================== -->
+      <section id="screenIntro" class="screen screen-intro" aria-labelledby="introTitle">
+        <div class="intro-card">
+          <div class="intro-badge">7 capcane reale · ~2 minute</div>
+
+          <div class="hero-photo-wrap">
+            <img
+              class="hero-photo"
+              src="./img/hero-cantar.jpg"
+              alt="Contrast între masa încărcată de sărbători și o dimineață ușoară, cu cântar, metru de croitorie și ceai cald"
+              loading="eager"
+            />
+          </div>
+
+          <h1 id="introTitle" class="hero-title">Tu câte calorii îți faci cadou de sărbători?</h1>
+          <p class="hero-subquestion">
+            Vei fi mulțumit de tine, sau dezamăgit, după sărbători?
+          </p>
+          <p class="hero-lead">
+            Alege cum răspunzi la cele <strong>7 gânduri permisive</strong> care ne împing cel mai
+            des spre mâncat și băut în exces — și vezi alternativa rațională și porția potrivită pe loc.
+          </p>
+
+          <button id="startBtn" class="btn-primary" type="button">
+            Începe provocarea →
+          </button>
+
+          <p class="intro-note">Fără cont · Fără calcule · Doar claritate și bun-simț.</p>
+        </div>
+
+        <footer class="author-footer">
+          Aplicație gratuită de psihologie și nutriție, creată de
+          <a href="../../#despre"><strong>Adrian-Francois Roșu</strong></a>
+          <span>psihoterapeut cognitiv-comportamental · nutriționist (Master UMFCD)</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 2: CARDURI INTERACTIVE (1 -> 7)                      -->
+      <!-- ========================================================== -->
+      <section id="screenQuiz" class="screen screen-quiz" aria-live="polite" hidden>
+        <div class="progress-row">
+          <div class="progress-meta">
+            <span id="stepLabel" class="step-label">Card 1 din 7</span>
+            <span id="scoreBadge" class="score-badge">Rezistență: 0 / 7</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <article class="trap-card">
+          <div class="trap-head">
+            <span id="categoryChip" class="category-chip">Capcană de mediu</span>
+            <h2 id="trapTitle" class="trap-title">Capcana Sărbătorii</h2>
+          </div>
+
+          <!-- Imagine sugestivă (porție / alternativă) + balon de gând permisiv -->
+          <figure class="card-figure">
+            <img id="sceneImg" class="card-photo" src="./img/card-1-portii.jpg" alt="" />
+            <figcaption id="sceneCaption" class="card-caption"></figcaption>
+          </figure>
+          <div class="thought-bubble-box">
+            <span class="bubble-tag">Gândul automat permisiv (Sabotorul)</span>
+            <p id="permissiveQuote" class="bubble-quote"></p>
+          </div>
+
+          <p class="choice-prompt">Cum alegi să îi răspunzi?</p>
+
+          <div id="choicesWrap" class="choices-wrap" role="group" aria-label="Variante de răspuns"></div>
+
+          <!-- Feedback după alegere -->
+          <div id="feedbackBox" class="feedback-box" hidden>
+            <strong id="feedbackTitle" class="feedback-title"></strong>
+            <p id="feedbackText" class="feedback-text"></p>
+            <div id="rationalReveal" class="rational-reveal" hidden>
+              <span class="reveal-tag">Răspunsul rațional (de memorat)</span>
+              <p id="rationalRevealText"></p>
+            </div>
+            <div class="tip-strip">
+              <span class="tip-label">Instrument practic:</span>
+              <span id="tipText"></span>
+            </div>
+          </div>
+
+          <div class="card-nav">
+            <button id="prevBtn" class="btn-ghost" type="button">← Înapoi</button>
+            <button id="nextBtn" class="btn-primary btn-inline" type="button" hidden>
+              Următoarea capcană →
+            </button>
+          </div>
+        </article>
+
+        <footer class="author-footer">
+          Aplicație gratuită de psihologie și nutriție, creată de
+          <a href="../../#despre"><strong>Adrian-Francois Roșu</strong></a>
+          <span>psihoterapeut cognitiv-comportamental · nutriționist (Master UMFCD)</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 3: DIMINEAȚA DE DUPĂ + MATRICEA DE SINTEZĂ           -->
+      <!-- ========================================================== -->
+      <section id="screenEnd" class="screen screen-end" aria-labelledby="endTitle" hidden>
+        <div class="end-card">
+          <div class="morning-art" aria-hidden="true">
+            <svg viewBox="0 0 280 150" width="260" height="140">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dbe9f0" />
+                  <stop offset="65%" stop-color="#f6e7c8" />
+                  <stop offset="100%" stop-color="#f3d4a2" />
+                </linearGradient>
+              </defs>
+              <!-- Fereastră de dimineață -->
+              <rect x="24" y="10" width="232" height="130" rx="14" fill="url(#sky)" stroke="#c7b59a" stroke-width="4" />
+              <!-- Brazi cu zăpadă -->
+              <path d="M56 122 L76 74 L96 122 Z" fill="#5b7d6e" opacity="0.55" />
+              <path d="M192 122 L212 68 L232 122 Z" fill="#5b7d6e" opacity="0.5" />
+              <!-- Rame geam -->
+              <line x1="140" y1="10" x2="140" y2="140" stroke="#c7b59a" stroke-width="4" />
+              <line x1="24" y1="84" x2="256" y2="84" stroke="#c7b59a" stroke-width="4" />
+              <!-- Soare blând -->
+              <circle cx="192" cy="46" r="18" fill="#fff5da" opacity="0.9" />
+              <!-- Siluetă + ceașcă caldă -->
+              <circle cx="110" cy="68" r="16" fill="#6b5145" />
+              <path d="M84 140 C84 102, 136 102, 136 140 Z" fill="#e9e1d2" stroke="#b9ab94" stroke-width="2" />
+              <rect x="122" y="102" width="18" height="16" rx="4" fill="#ffffff" stroke="#a84435" stroke-width="2" />
+              <path d="M128 96 Q126 88 131 82" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+              <path d="M135 96 Q137 88 133 82" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div id="finalScoreChip" class="final-score-chip">Mușchiul rezistenței: 0 / 7</div>
+          <h2 id="endTitle" class="end-title">Dimineața de după: Adevăratul cadou</h2>
+          <p class="end-quote">
+            „Cât de minunat este să te trezești a doua zi după o masă festivă și să simți mândrie,
+            energie și control complet, știind că ai fi putut consuma mii de calorii în plus, dar ai
+            ales să îți antrenezi voința.”
+          </p>
+
+          <div class="cta-box">
+            <strong>Ce să păstrezi în minte</strong>
+            <p>
+              Când tentația apare, ia o pauză de <strong>3 secunde</strong>, recunoaște capcana și
+              amintește-ți: <em>tu controlezi alegerile, nu tradiția, nu emoția de moment și nu gazda.</em>
+            </p>
+          </div>
+
+          <h3 class="matrix-heading">Sinteza celor 3 tipuri de capcane</h3>
+          <div class="matrix-list">
+            <div class="matrix-item is-emo">
+              <strong>Capcane emoționale</strong>
+              <span>Stres, oboseală, iluzia „Nu-mi pasă”</span>
+              <p>Distragerea atenției, amânarea cu 10 minute, delimitarea între mâncare și nevoia de relaxare.</p>
+            </div>
+            <div class="matrix-item is-soc">
+              <strong>Capcane sociale</strong>
+              <span>Gazde insistente, „toată lumea mănâncă”</span>
+              <p>Asertivitate politicoasă („Nu, mulțumesc”), validarea gazdei fără a consuma, propriile reguli.</p>
+            </div>
+            <div class="matrix-item is-env">
+              <strong>Capcane de mediu</strong>
+              <span>Abundență vizuală, frica de risipă, „doar o bucățică”</span>
+              <p>Porția unică, congelare / oferit la pachet, îndepărtarea fizică de masa plină.</p>
+            </div>
+          </div>
+
+          <div class="end-actions">
+            <button id="restartBtn" class="btn-primary" type="button">Reia provocarea</button>
+            <button id="shareBtn" class="btn-ghost" type="button">Copiază link-ul</button>
+          </div>
+
+          <div class="mantra-bar">
+            Mușchiul rezistenței se antrenează la fiecare „NU” spus excesului și la fiecare „DA” spus sănătății tale.
+          </div>
+        </div>
+
+        <footer class="author-footer">
+          Aplicație gratuită de psihologie și nutriție, creată de
+          <a href="../../#despre"><strong>Adrian-Francois Roșu</strong></a>
+          <span>psihoterapeut cognitiv-comportamental · nutriționist (Master UMFCD)</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="./app.js?v=1.2.0"></script>
+</body>
+</html>
