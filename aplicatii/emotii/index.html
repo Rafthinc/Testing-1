@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08141c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cum mă simt?" />
+  <meta
+    name="description"
+    content="Cum mă simt acum? Aplicație gratuită de psihologie pentru urmărirea emoțiilor universale (Ekman și Lazarus) și a evoluției intensității emoționale pe parcursul săptămânii. Salvabilă local, fără cont."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/aplicatii/emotii/" />
+  <title>Cum mă simt acum? — Jurnal de Emoții | Adrian-Francois Roșu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css?v=1.2.0" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="app-backdrop">
+    <main class="app-stage" aria-label="Aplicație de urmărire a emoțiilor">
+      <!-- Bară discretă sus -->
+      <header class="topbar">
+        <a class="back-home" href="../../#aplicatii">← psihoterapie-nutritie.ro</a>
+        <button id="installBtn" class="install-pill" type="button" hidden>
+          <span aria-hidden="true">⬇</span> Instalează
+        </button>
+      </header>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 1: CUM MĂ SIMT ACUM?                                 -->
+      <!-- ========================================================== -->
+      <section id="screenHome" class="screen screen-home" aria-labelledby="homeTitle">
+        <div class="home-header">
+          <h1 id="homeTitle" class="hero-question">Cum mă simt acum?</h1>
+          <p class="hero-hint">Atinge emoția cea mai apropiată de ce simți în acest moment.</p>
+        </div>
+
+        <div
+          id="emotionGrid"
+          class="emotion-grid"
+          role="group"
+          aria-label="Emoțiile universale descrise de Paul Ekman și Richard Lazarus"
+        ></div>
+
+        <p class="model-note">
+          Emoții de bază după <strong>Paul Ekman</strong> și <strong>Richard Lazarus</strong> · Date salvate privat doar pe dispozitivul tău
+        </p>
+
+        <footer class="author-footer">
+          Aplicație gratuită de psihologie, creată de
+          <a href="../../#despre"><strong>Adrian-Francois Roșu</strong></a>
+          <span>psihoterapeut cognitiv-comportamental · nutriționist (Master UMFCD)</span>
+        </footer>
+      </section>
+
+      <!-- ========================================================== -->
+      <!-- ECRAN 2: INTENSITATE (SLIDER 0-10) + GRAFIC SĂPTĂMÂNAL     -->
+      <!-- ========================================================== -->
+      <section id="screenChart" class="screen screen-chart" aria-labelledby="intensityTitle" hidden>
+        <div class="chart-topbar">
+          <button id="backBtn" class="ghost-back" type="button">
+            <span aria-hidden="true">←</span> Altă emoție
+          </button>
+          <div id="selectedBadge" class="selected-badge" aria-live="polite">
+            <span id="selectedEmoji" class="badge-emoji" aria-hidden="true">😊</span>
+            <span id="selectedName" class="badge-name">Bucurie</span>
+          </div>
+        </div>
+
+        <!-- Card Slider Intensitate -->
+        <div id="sliderCard" class="panel slider-panel">
+          <div class="day-picker-wrap">
+            <span class="day-picker-label">Ziua înregistrării</span>
+            <div id="dayPicker" class="day-picker" role="group" aria-label="Alege ziua din săptămână"></div>
+          </div>
+
+          <div class="slider-head">
+            <label id="intensityTitle" class="slider-question" for="intensitySlider">
+              Cât de intensă este emoția acum?
+            </label>
+            <div class="intensity-readout" aria-live="polite">
+              <strong id="intensityValue">5</strong><span>/ 10</span>
+            </div>
+          </div>
+
+          <input
+            id="intensitySlider"
+            class="intensity-slider"
+            type="range"
+            min="0"
+            max="10"
+            step="1"
+            value="5"
+          />
+
+          <div class="slider-scale" aria-hidden="true">
+            <span>0 · Deloc</span>
+            <span>5 · Moderat</span>
+            <span>10 · Maxim</span>
+          </div>
+
+          <div class="slider-actions">
+            <button id="saveBtn" class="save-btn" type="button">
+              Salvează pe grafic
+            </button>
+            <p id="savedHint" class="saved-hint" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Card Grafic Săptămânal -->
+        <div class="panel chart-panel">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">Evoluția pe săptămână</h2>
+              <p id="weekRangeLabel" class="week-range">—</p>
+            </div>
+            <div class="week-nav" role="group" aria-label="Schimbă săptămâna">
+              <button id="prevWeekBtn" class="week-btn" type="button" aria-label="Săptămâna anterioară">‹</button>
+              <button id="nextWeekBtn" class="week-btn" type="button" aria-label="Săptămâna următoare" disabled>›</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg
+              id="weekChart"
+              class="week-chart"
+              viewBox="0 0 360 220"
+              role="img"
+              aria-label="Grafic săptămânal al intensității emoțiilor pe zile"
+            ></svg>
+            <p id="emptyHint" class="empty-hint" hidden>
+              Trage sliderul și apasă <strong>Salvează pe grafic</strong> ca să vezi punctul tău de azi.
+            </p>
+          </div>
+
+          <!-- Legendă culori emoții -->
+          <div id="emotionLegend" class="emotion-legend" role="group" aria-label="Filtrează emoțiile pe grafic"></div>
+
+          <!-- Detalii pentru ziua selectată -->
+          <div id="dayDetails" class="day-details" hidden>
+            <div class="day-details-head">
+              <span id="dayDetailsTitle"></span>
+            </div>
+            <ul id="dayDetailsList" class="day-details-list"></ul>
+          </div>
+
+          <div class="chart-meta-row">
+            <span class="chart-tip">Atinge o zi de pe grafic pentru detalii</span>
+            <button id="clearDataBtn" class="clear-btn" type="button">Șterge istoricul</button>
+          </div>
+        </div>
+
+        <footer class="author-footer">
+          Aplicație gratuită de psihologie, creată de
+          <a href="../../#despre"><strong>Adrian-Francois Roșu</strong></a>
+          <span>psihoterapeut cognitiv-comportamental · nutriționist (Master UMFCD)</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js?v=1.2.0"></script>
+</body>
+</html>

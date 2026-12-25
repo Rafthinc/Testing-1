@@ -1,0 +1,17 @@
+{
+  "name": "Cum mă simt acum? — Jurnal de Emoții",
+  "short_name": "Emoții",
+  "description": "Aplicație gratuită de psihologie pentru urmărirea emoțiilor universale (Ekman și Lazarus) și a evoluției intensității pe săptămână. Salvabilă local (offline).",
+  "lang": "ro",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07131b",
+  "theme_color": "#0f202c",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
