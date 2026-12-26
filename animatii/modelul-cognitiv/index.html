@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f1722" />
+  <meta
+    name="description"
+    content="Modelul Cognitiv și Teoria Specificității Cognitive (Aaron Beck / David Burns): animație 9:16 cu expresii faciale care arată cum fiecare gând produce o emoție diferită."
+  />
+  <link rel="canonical" href="https://psihoterapie-nutritie.ro/animatii/modelul-cognitiv/" />
+  <title>Modelul Cognitiv: Gânduri → Emoții (animație cu expresii faciale) | Adrian-Francois Roșu</title>
+  <link rel="stylesheet" href="./style.css?v=1.0.0" />
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="site-topbar">
+    <div class="container topbar-inner">
+      <a class="back-link" href="../../#articole">← Mini-filme &amp; Articole</a>
+      <a class="jump-link" href="#explicatie">Citește explicația ↓</a>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- HERO CU ANIMAȚIA 9:16 -->
+    <section class="hero-video" aria-labelledby="pageTitle">
+      <div class="hero-copy">
+        <span class="eyebrow">Mini-film animat · 30 secunde · Expresii faciale</span>
+        <h1 id="pageTitle">Te simți așa cum <em>gândești</em> — Modelul Cognitiv</h1>
+        <p class="hero-lead">
+          Aceeași situație poate trezi <strong>furie, tristețe, rușine, anxietate sau curiozitate</strong>.
+          Diferența nu o face evenimentul în sine, ci <strong>gândul automat</strong> pe care îl avem în acel moment.
+        </p>
+
+        <div class="simple-player-controls">
+          <button id="playPauseBtn" class="ctrl-btn" type="button">⏸ Pauză</button>
+          <button id="restartBtn" class="ctrl-btn" type="button">↻ Reia</button>
+          <a class="ctrl-btn btn-read" href="#explicatie">Vezi explicația ↓</a>
+        </div>
+
+        <!-- Panou export studio — ascuns pentru vizitatori (?export=1 sau tasta E) -->
+        <aside id="exportPanel" class="export-panel" aria-label="Export video studio" hidden>
+          <div class="timeline-row">
+            <span id="timeLabel" class="time-label">0.0s / 30.5s</span>
+            <input id="scrubSlider" type="range" min="0" max="30.5" step="0.05" value="0" aria-label="Poziție în animație" />
+          </div>
+          <button id="exportBtn" class="ctrl-btn btn-export" type="button">⬇ Exportă video (.webm)</button>
+          <p id="statusNote" class="status-note">
+            Mod studio activ (`?export=1` sau tasta `E`) · Descarcă filmul curat 1080×1920 fără OBS.
+          </p>
+        </aside>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="reelCanvas" width="1080" height="1920" aria-label="Animație Modelul Cognitiv cu personaj mare și expresii faciale"></canvas>
+      </div>
+    </section>
+
+    <!-- ARTICOL EXPLICATIV -->
+    <article id="explicatie" class="article-body" aria-labelledby="expTitle">
+      <div class="section-intro">
+        <h2 id="expTitle">Cele 3 idei simple ale Modelului Cognitiv</h2>
+        <p>Adaptare după David Burns și dr. Aaron Beck (Universitatea din Pennsylvania):</p>
+      </div>
+
+      <div class="ideas-grid">
+        <div class="idea-card">
+          <span class="idea-num">1</span>
+          <h3>Te simți așa cum gândești</h3>
+          <p>Emoțiile nu apar din senin, ci reflectă felul în care interpretăm ceea ce ni se întâmplă.</p>
+        </div>
+        <div class="idea-card">
+          <span class="idea-num">2</span>
+          <h3>Anxietatea vine din gânduri distorsionate</h3>
+          <p>Când ești anxios, mintea îți prezintă adesea o interpretare exagerată sau ilogică — o „păcăleală mentală”.</p>
+        </div>
+        <div class="idea-card">
+          <span class="idea-num">3</span>
+          <h3>Când schimbi gândirea, schimbi emoția</h3>
+          <p>Modificând perspectiva într-una mai realistă și echilibrată, scade și intensitatea emoției dureroase.</p>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <p>
+          Filozoful francez Descartes spunea: <em>„Gândesc, deci exist.”</em> Modelul cognitiv aplică o
+          idee ușor diferită: <strong>„Gândesc, deci mă tem.”</strong> — emoțiile noastre puternice
+          rezultă din gândurile automate care ne trec prin minte.
+        </p>
+      </div>
+
+      <section class="specificity-section" aria-labelledby="specTitle">
+        <h2 id="specTitle">Teoria Specificității Cognitive (dr. Aaron Beck)</h2>
+        <p class="spec-sub">
+          Fiecare tip de gând produce o emoție distinctă — ca un cod care aprinde o reacție diferită:
+        </p>
+
+        <div class="spec-grid">
+          <div class="spec-card is-sad">
+            <strong>😢 Tristețe / Depresie</strong>
+            <p>Îți spui că ai <em>pierdut</em> pe cineva drag sau ceva esențial pentru stima ta de sine.</p>
+          </div>
+          <div class="spec-card is-shame">
+            <strong>😳 Vinovăție / Rușine</strong>
+            <p>Îți spui că ești „rău” sau că ți-ai încălcat propriile valori personale.</p>
+          </div>
+          <div class="spec-card is-hope">
+            <strong>😞 Deznădejde</strong>
+            <p>Îți spui că lucrurile <em>nu se vor schimba niciodată</em>.</p>
+          </div>
+          <div class="spec-card is-angry">
+            <strong>😠 Furie</strong>
+            <p>Îți spui că cineva te tratează <em>nedrept</em> sau încearcă să profite de tine.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <footer class="article-footer">
+      <p>
+        <strong>Adrian-Francois Roșu</strong> — Psihoterapeut cognitiv-comportamental &amp; Nutriționist (Master UMFCD București)
+      </p>
+      <div class="footer-links">
+        <a href="../../aplicatii/emotii/">Încearcă „Cum mă simt acum?”</a>
+        <a href="../../#contact">Programează o ședință online →</a>
+        <a href="../../#articole">Toate articolele</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js?v=1.0.0"></script>
+</body>
+</html>
